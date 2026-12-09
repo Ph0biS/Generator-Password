@@ -10,44 +10,63 @@
 </head>
 
 <body class="bg-[#505050]">
-  <main class="flex min-h-screen justify-center items-center">
-    <form class="grid bg-[#e9c46a] pw-100 w-100 h-150 text-center forma">
-      <h1 class="mt-10 font-extrabold mb-15 text-2xl">Генератор паролей</h1>
-      <input type="text" placeholder="Длина пароля" class="bg-amber-300"></input>
-      <div class=" grid grid-cols-3 gap-8">
-        <label class="flex items-center gap-3">
-          <input type="radio" name="difficulty" value="easy"
-            class="size-10 ml-2 accent-violet-300 cursor-pointer transition-transform duration-200 hover:scale-110 active:scale-90">
-          <span class="font-stretch-90% font-bold">Easy</span>
+  <main class="flex min-h-screen justify-center items-center p-4">
+    <form id="generator-form" class="grid bg-[#e9c46a] w-full max-w-100 gap-5 p-5 text-center forma">
+      <h1 class="mt-5 font-extrabold text-2xl">
+        Генератор паролей
+      </h1>
+      <input type="number" id="password-length" placeholder="Длина пароля" class="bg-amber-300 rounded-lg p-3">
+      <input type="number" id="password-count" placeholder="Количество паролей" class="bg-amber-300 rounded-lg p-3">
+      <div class="grid grid-cols-3 gap-3">
+        <label class="flex items-center gap-2">
+          <input type="radio" name="difficulty" value="easy" class="size-8 shrink-0 accent-violet-300 cursor-pointer
+            transition-transform duration-200 hover:scale-110 active:scale-90">
+          <span class="font-bold">Easy</span>
         </label>
-        <label class="flex items-center gap-3">
-          <input type="radio" name="difficulty" value="normal"
-            class="size-10 accent-violet-300 cursor-pointer transition-transform duration-200 hover:scale-110 active:scale-90">
-          <span class="font-stretch-90% font-bold">Normal</span>
+        <label class="flex items-center gap-2">
+          <input type="radio" name="difficulty" value="normal" class="size-8 shrink-0 accent-violet-300 cursor-pointer
+            transition-transform duration-200 hover:scale-110 active:scale-90">
+          <span class="font-bold">Normal</span>
         </label>
-        <label class="flex items-center gap-3">
-          <input type="radio" name="difficulty" value="hard"
-            class="size-10 accent-violet-300 cursor-pointer transition-transform duration-200 hover:scale-110 active:scale-90">
-          <span class="font-stretch-90% font-bold">Hard</span>
+        <label class="flex items-center gap-2">
+          <input type="radio" name="difficulty" value="hard" class="size-8 shrink-0 accent-violet-300 cursor-pointer
+            transition-transform duration-200 hover:scale-110 active:scale-90">
+          <span class="font-bold">Hard</span>
         </label>
         <label class="col-span-3 flex items-center justify-center gap-4">
-          <input type="checkbox" name="hash" value="hash" class="size-6 shrink-0 accent-violet-400 cursor-pointer
-              transition-all duration-200 rounded-full border-2 border-violet-400
-              hover:scale-110 active:scale-90 align-middle checked:bg-violet-400">
-          <span class="font-stretch-90% font-bold">Need Hash</span>
+          <input type="checkbox" name="hash" id="need-hash" class="size-6 shrink-0 accent-violet-400 cursor-pointer
+            transition-all duration-200 hover:scale-110 active:scale-90">
+          <span class="font-bold">Need Hash</span>
         </label>
       </div>
-      <section class="w-80 border rounded-xl p-4 mx-auto">
-        <h4 class="text-xl font-bold mb-1">История паролей</h4>
-        <ul class="grid gap-5 max-h-64 overflow-y-auto">
-          <li class="border-b p-2 font-stretch-90% font-bold">Пароль 1</li>
-          <li class="border-b p-2 font-stretch-90% font-bold">Пароль 2</li>
-          <li class="border-b p-2 font-stretch-90% font-bold">Пароль 3</li>
+      <button type="submit" class="bg-[#505050] text-white rounded-xl p-3 font-bold
+        cursor-pointer transition-all duration-200
+        hover:bg-[#404040] active:scale-95" id="generation">
+        Сгенерировать
+      </button>
+      <p id="error-message" class="text-red-700 font-bold" role="alert"></p>
+      <section class="w-full border rounded-xl p-4">
+        <h2 class="text-xl font-bold mb-3">
+          Результаты
+        </h2>
+        <ul id="password-results" class="grid gap-3 max-h-64 overflow-y-auto break-all">
         </ul>
       </section>
-
+      <section class="w-full border rounded-xl p-4">
+        <h2 class="text-xl font-bold mb-3">
+          История паролей
+        </h2>
+        <ul id="password-history" class="grid gap-3 max-h-64 overflow-y-auto break-all">
+        </ul>
+        <button type="button" id="clear-history" class="mt-3 border rounded-lg p-2 cursor-pointer
+          transition-all duration-200 hover:bg-amber-300
+          active:scale-95">
+          Очистить историю
+        </button>
+      </section>
     </form>
   </main>
+  <script type="module" src="/src/main.ts"></script>
 </body>
 
 </html>
