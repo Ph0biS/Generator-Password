@@ -9,3 +9,15 @@ select {
   outline: 2px solid var(--color-teal-300);
   outline-offset: 3px;
 }
+
+.forma{
+  border: 5px transparent;
+  border-radius: 10px;
+  justify-content: center;
+  align-items: center;
+}
+body{
+  margin: 0;
+  padding: 0;
+  
+}
