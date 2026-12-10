@@ -1,4 +1,4 @@
-import type { GeneratorRequest } from "./types";
+import type { GeneratorRequest, GeneratorResponse } from "./types";
 import { isDifficulty, isValidCount, isValidLength } from "./validation";
 import { renderPasswords } from "./render";
 const form = document.querySelector<HTMLFormElement>("#generator-form"); //взяли форму со страницы
@@ -40,18 +40,20 @@ form.addEventListener("submit", (event) => {
   if (difficultyInput === null) {
     errorMessage.innerText = "Обязательно выберите сложность пароля";
     return;
-  } 
+  }
   const difficulty = difficultyInput.value;
   if (!isDifficulty(difficulty)) {
     errorMessage.innerText = "Некорректная сложность пароля";
     return;
   }
   if (!isValidLength(dlina)) {
-    errorMessage.innerText = "Длина пароля должна быть целым числом от 8 до 128";
+    errorMessage.innerText =
+      "Длина пароля должна быть целым числом от 8 до 128";
     return;
   }
   if (!isValidCount(count)) {
-    errorMessage.innerText = "Количество паролей должно быть целым числом от 1 до 100";
+    errorMessage.innerText =
+      "Количество паролей должно быть целым числом от 1 до 100";
     return;
   }
   errorMessage.innerText = "";
@@ -62,6 +64,9 @@ form.addEventListener("submit", (event) => {
     needHash: hash,
   };
   console.log(generatorData);
-  const testPasswords:string[]=["test-password-1", "test-password-2", "test-password-3"];
-  renderPasswords(passwordResult, testPasswords);
+  const testResponse: GeneratorResponse = {
+    passwords: ["password1", "password2", "password3"],
+    hashes: ["test-hash-1", "test-hash-2"],
+  };
+  renderPasswords(passwordResult, testResponse.passwords);
 });

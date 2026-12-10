@@ -5,3 +5,7 @@ export interface GeneratorRequest{
      difficulty: Difficulty,
      needHash: boolean
 }
+export interface GeneratorResponse{
+     passwords: string[],
+     hashes?:string[]
+}
