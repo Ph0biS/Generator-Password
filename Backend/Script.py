@@ -13,25 +13,23 @@ def repeat(rep):
         groups[2]=groups[2].replace('1','').replace('0','')
     return groups
 
-def gen_group(dif,rep):
+def gen_group(low,upp,dig,spec_sim,rep):
     groups=repeat(rep)
     group = []
-    if dif==1:
+    if low:
         group.append(groups[0])
-    elif dif==2:
-        group.append(groups[0])
+    if upp:
         group.append(groups[1])
+    if dig:
         group.append(groups[2])
-    elif dif==3:
-        group.append(groups[0])
-        group.append(groups[1])
-        group.append(groups[2])
+    if spec_sim:
         group.append(groups[3])
     return group
 
 
-def gen_pass(length,dif,rep):
-    group=gen_group(dif,rep)
+
+def gen_pass(length,low,upp,dig,spec_sim,rep):
+    group=gen_group(low,upp,dig,spec_sim,rep)
     passw = ""
     for i in range(len(group)):
         passw+= random.choice(group[i])
@@ -45,9 +43,10 @@ def gen_pass(length,dif,rep):
     random.shuffle(passw)
     return "".join(passw)
 
-def col_pass(length,dif,col,passwords,rep):
+def col_pass(length,low,upp,dig,spec_sim,col,rep):
+    passwords=[]
     for x in range(col):
-        passwords.append(gen_pass(length,dif,rep))
+        passwords.append(gen_pass(length,low,upp,dig,spec_sim,rep))
     return passwords
 
 
