@@ -9,3 +9,82 @@ body {
   margin: 0;
   padding: 0;
 }
+
+
+/* ================= POPUP ================= */
+
+.document-popup[open] {
+    position: fixed !important;
+    inset: 0 !important;
+    margin: auto !important;
+
+    width: min(95vw, 768px);
+    max-height: 85vh;
+    max-height: 85dvh;
+
+    flex-direction: column;
+
+    padding: 0;
+    overflow: hidden;
+
+    background: #0f172a;
+    color: white;
+
+    border: 1px solid #334155;
+    border-radius: 12px;
+
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+}
+
+.document-popup[open] {
+    display: flex;
+}
+
+.document-popup::backdrop {
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(3px);
+}
+
+.document-popup-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 20px;
+
+    border-bottom: 1px solid #334155;
+    background: #0f172a;
+
+    flex-shrink: 0;
+}
+
+.document-popup-content {
+    flex: 1;
+    min-height: 0;
+
+    overflow-y: auto;
+    overscroll-behavior: contain;
+
+    scrollbar-width: thin;
+    scrollbar-color: #475569 transparent;
+}
+
+.document-popup-footer {
+    display: flex;
+    justify-content: flex-end;
+
+    padding: 16px;
+
+    border-top: 1px solid #334155;
+    background: #0f172a;
+
+    flex-shrink: 0;
+}
+
+@media (max-width: 640px) {
+    .document-popup[open] {
+        width: 94vw;
+        max-height: 90vh;
+        max-height: 90dvh;
+    }
+}
