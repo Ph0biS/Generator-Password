@@ -1,5 +1,6 @@
 import type { GeneratorRequest } from "./types";
 import { isDifficulty, isValidCount, isValidLength } from "./validation";
+import { renderPasswords } from "./render";
 const form = document.querySelector<HTMLFormElement>("#generator-form"); //взяли форму со страницы
 const lengthInput =
   document.querySelector<HTMLInputElement>("#password-length"); // взяли длину пароля
@@ -61,4 +62,6 @@ form.addEventListener("submit", (event) => {
     needHash: hash,
   };
   console.log(generatorData);
+  const testPasswords:string[]=["test-password-1", "test-password-2", "test-password-3"];
+  renderPasswords(passwordResult, testPasswords);
 });
