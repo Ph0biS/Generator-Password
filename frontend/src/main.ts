@@ -1,12 +1,14 @@
 import type { GeneratorRequest, GeneratorResponse } from "./types";
-import { isDifficulty, isValidCount, isValidLength } from "./validation";
+import { isValidCount, isValidLength, isValidSelection } from "./validation";
 import { renderPasswords } from "./render";
+import { generatePasswords } from "./api";
 const form = document.querySelector<HTMLFormElement>("#generator-form"); //взяли форму со страницы
 const lengthInput =
   document.querySelector<HTMLInputElement>("#password-length"); // взяли длину пароля
 const numbersOfPasswords =
   document.querySelector<HTMLInputElement>("#password-count"); // взяли количество паролей которые запрашивает пользователь
-const excludeAmbiguousInput = document.querySelector<HTMLInputElement>("#exclude-ambiguous");
+const excludeAmbiguousInput =
+  document.querySelector<HTMLInputElement>("#exclude-ambiguous");
 const passwordResult =
   document.querySelector<HTMLUListElement>("#password-results");
 const passwordHistory =
@@ -15,6 +17,11 @@ const errorMessage =
   document.querySelector<HTMLParagraphElement>("#error-message");
 const clearHistory =
   document.querySelector<HTMLButtonElement>("#clear-history");
+const lowercaseInput = document.querySelector<HTMLInputElement>("#lowercase");
+const uppercaseInput = document.querySelector<HTMLInputElement>("#uppercase");
+const digitsInput = document.querySelector<HTMLInputElement>("#digits");
+const specialCharsInput =
+  document.querySelector<HTMLInputElement>("#special-chars");
 if (
   form === null ||
   lengthInput === null ||
@@ -23,27 +30,27 @@ if (
   passwordResult === null ||
   passwordHistory === null ||
   errorMessage === null ||
-  clearHistory === null 
+  clearHistory === null ||
+  lowercaseInput === null ||
+  uppercaseInput === null ||
+  digitsInput === null ||
+  specialCharsInput === null
 )
   throw new Error("Такого элемента на странице не существует"); //Проверка на существование элементов
 console.log("Все элементы успешно инициализированы");
-form.addEventListener("submit", (event) => {
+form.addEventListener("submit", async (event) => {
   event.preventDefault();
   console.log("Форма успешно отправлена");
   const dlina = lengthInput.valueAsNumber;
   const count = numbersOfPasswords.valueAsNumber;
   const excludeAmbiguous = excludeAmbiguousInput.checked;
+  const lowcase = lowercaseInput.checked;
+  const upcase = uppercaseInput.checked;
+  const dig = digitsInput.checked;
+  const spec = specialCharsInput.checked;
   console.log(dlina, count, excludeAmbiguous);
-  const difficultyInput = document.querySelector<HTMLInputElement>(
-    "input[name='difficulty']:checked",
-  );
-  if (difficultyInput === null) {
-    errorMessage.innerText = "Обязательно выберите сложность пароля";
-    return;
-  }
-  const difficulty = difficultyInput.value;
-  if (!isDifficulty(difficulty)) {
-    errorMessage.innerText = "Некорректная сложность пароля";
+  if (!isValidSelection(lowcase, upcase, dig, spec)) {
+    errorMessage.innerText = "Выберите хотя бы одну категорию символов";
     return;
   }
   if (!isValidLength(dlina)) {
@@ -53,20 +60,20 @@ form.addEventListener("submit", (event) => {
   }
   if (!isValidCount(count)) {
     errorMessage.innerText =
-      "Количество паролей должно быть целым числом от 1 до 100";
+      "Количество паролей должно быть целым числом от 1 до 250";
     return;
   }
   errorMessage.innerText = "";
   const generatorData: GeneratorRequest = {
     length: dlina,
     count,
-    difficulty,
-    excludeAmbiguous
+    lowercase: lowcase,
+    uppercase: upcase,
+    digits: dig,
+    specialChars: spec,
+    excludeAmbiguous,
   };
   console.log(generatorData);
-  const testResponse: GeneratorResponse = {
-    passwords: ["password1", "password2", "password3"]
-  };
-  renderPasswords(passwordResult, testResponse.passwords);
-  }
-);
+  const result = await generatePasswords(generatorData);
+  renderPasswords(passwordResult, result.passwords)
+});
