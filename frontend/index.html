@@ -1,11 +1,159 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Генератор паролей</title>
+  <link rel="stylesheet" href="/src/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
-<body>
-  
+
+<body class="bg-[#0f172a] text-[#f8fafc]">
+  <main class="flex min-h-screen justify-center items-center p-4">
+    <form id="generator-form" class="grid bg-[#111827] w-full max-w-xl gap-5
+      p-6 sm:p-8 text-left rounded-2xl
+      border border-[#334155] shadow-2xl">
+      <h1 class="mt-5 font-extrabold text-2xl text-[#f8fafc] text-center">
+        Генератор паролей
+      </h1>
+      <input type="number" id="password-length" placeholder="Длина пароля" class="bg-[#0f172a] text-[#f8fafc] placeholder:text-[#94a3b8]
+        border border-[#334155] rounded-lg p-3">
+      <input type="number" id="password-count" placeholder="Количество паролей" class="bg-[#0f172a] text-[#f8fafc] placeholder:text-[#94a3b8]
+        border border-[#334155] rounded-lg p-3">
+      <div class="grid grid-cols-3 gap-3">
+        <label class="cursor-pointer">
+          <input type="radio" name="difficulty" value="easy" class="peer sr-only">
+          <span class="flex items-center justify-center
+          rounded-xl border border-[#334155]
+        bg-[#0f172a] text-[#94a3b8]
+          p-4 font-bold
+          transition-all duration-200 ease-out
+          hover:scale-105
+          active:scale-95
+          motion-reduce:transition-none
+          motion-reduce:transform-none
+          motion-reduce:scale-100
+        hover:border-[#22c55e]
+        peer-checked:border-[#22c55e]
+        peer-checked:bg-[#143326]
+        peer-checked:text-[#22c55e]
+          peer-focus-visible:ring-2
+        peer-focus-visible:ring-green-500">
+            Easy
+          </span>
+        </label>
+        <label class="cursor-pointer">
+          <input type="radio" name="difficulty" value="normal" class="peer sr-only">
+          <span class="flex items-center justify-center
+          rounded-xl border border-[#334155]
+        bg-[#0f172a] text-[#94a3b8]
+          p-4 font-bold
+          transition-all duration-200 ease-out
+          hover:scale-105
+          active:scale-95
+          motion-reduce:transition-none
+          motion-reduce:transform-none
+          motion-reduce:scale-100
+        hover:border-[#22c55e]
+        peer-checked:border-[#22c55e]
+        peer-checked:bg-[#143326]
+        peer-checked:text-[#22c55e]
+          peer-focus-visible:ring-2
+        peer-focus-visible:ring-green-500">
+            Normal
+          </span>
+        </label>
+        <label class="cursor-pointer">
+          <input type="radio" name="difficulty" value="hard" class="peer sr-only">
+          <span class="flex items-center justify-center
+          rounded-xl border border-[#334155]
+        bg-[#0f172a] text-[#94a3b8]
+          p-4 font-bold
+          transition-all duration-200 ease-out
+          hover:scale-105
+          active:scale-95
+          motion-reduce:transition-none
+          motion-reduce:transform-none
+          motion-reduce:scale-100
+        hover:border-[#22c55e]
+        peer-checked:border-[#22c55e]
+        peer-checked:bg-[#143326]
+        peer-checked:text-[#22c55e]
+          peer-focus-visible:ring-2
+        peer-focus-visible:ring-green-500">
+            Hard
+          </span>
+        </label>
+        <label class="col-span-3 cursor-pointer group">
+          <input type="checkbox" name="excludeAmbiguous" id="exclude-ambiguous" class="peer sr-only">
+          <span class="flex items-center justify-between gap-4
+            w-full p-4 rounded-xl
+            border border-[#334155] bg-[#0f172a]
+            transition-all duration-200
+          hover:border-[#22c55e] active:scale-95
+          peer-checked:border-[#22c55e]
+          peer-checked:bg-[#143326]
+            peer-focus-visible:ring-2
+          peer-focus-visible:ring-green-500">
+            <span class="flex flex-col gap-1">
+              <span class="font-bold text-[#f8fafc]">
+                Исключение неоднозначных символов
+              </span>
+              <span class="text-sm text-[#94a3b8]">
+                Дополнительно получить пароли с исключениями
+              </span>
+            </span>
+            <span aria-hidden="true" class="relative w-12 h-7 shrink-0 rounded-full
+            bg-[#334155] transition-colors duration-200
+            group-has-checked:bg-[#22c55e]">
+              <span class="absolute top-1 left-1
+              size-5 rounded-full bg-white
+              transition-transform duration-200 ease-out
+              group-has-checked:translate-x-5
+              motion-reduce:transition-none">
+              </span>
+            </span>
+          </span>
+        </label>
+      </div>
+      <button type="submit" class="bg-[#22c55e] text-[#052e16] rounded-xl p-3 font-bold
+        cursor-pointer transition-all duration-200
+        hover:bg-[#16a34a] active:scale-95" id="generation">
+        Сгенерировать
+      </button>
+      <p id="error-message" class="text-[#f87171] font-bold" role="alert"></p>
+      <section class="w-full bg-[#0f172a] border border-[#334155] rounded-xl p-4">
+        <h2 class="text-xl font-bold mb-3 text-[#f8fafc]">
+          Результаты
+        </h2>
+        <ul id="password-results" class="grid gap-3 max-h-64 overflow-y-auto break-all text-[#f8fafc]">
+        </ul>
+      </section>
+      <section id="hash-section" class="hidden w-full bg-[#0f172a]
+        border border-[#334155] rounded-xl p-4">
+        <h2 class="text-xl font-bold mb-3 text-[#f8fafc]">
+          Исключения паролей
+        </h2>
+        <ul id="hash-results" class="grid gap-3 max-h-64 overflow-y-auto
+        break-all font-mono text-sm text-[#22c55e]">
+        </ul>
+      </section>
+      <section class="w-full bg-[#0f172a] border border-[#334155] rounded-xl p-4">
+        <h2 class="text-xl font-bold mb-3 text-[#f8fafc]">
+          История паролей
+        </h2>
+        <ul id="password-history" class="grid gap-3 max-h-64 overflow-y-auto break-all text-[#f8fafc]">
+        </ul>
+        <button type="button" id="clear-history" class="mt-3 border border-[#334155] text-[#94a3b8] rounded-lg p-2 cursor-pointer
+          transition-all duration-200 hover:bg-[#450a0a] hover:text-[#f87171]
+          active:scale-95">
+          Очистить историю
+        </button>
+      </section>
+    </form>
+  </main>
+  <script type="module" src="/src/main.ts"></script>
 </body>
+
 </html>
