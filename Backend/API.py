@@ -13,8 +13,8 @@ class Setting(BaseModel):
 @app.post("/test")
 def gen(settings:Setting):
     return {
-        "len": Setting.len,
-        "col": Setting.col,
-        "dif": Setting.dif,
-        "hash": Setting.hash
+        "len": settings.len,
+        "col": settings.col,
+        "dif": settings.dif,
+        "hash": settings.hash
     }
