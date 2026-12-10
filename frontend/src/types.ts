@@ -3,15 +3,14 @@ export interface GeneratorRequest{
      length: number,
      count: number,
      difficulty: Difficulty,
-     needHash: boolean
+     excludeAmbiguous: boolean
 }
 export interface GeneratorResponse{
-     passwords: string[],
-     hashes?:string[]
+     passwords: string[]
 }
 export interface BackendGeneratorRequest{
      len:number,
      col:number,
      dif:1|2|3,
-     hash:boolean
+     rep:boolean
 }

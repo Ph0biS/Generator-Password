@@ -6,7 +6,7 @@ const lengthInput =
   document.querySelector<HTMLInputElement>("#password-length"); // взяли длину пароля
 const numbersOfPasswords =
   document.querySelector<HTMLInputElement>("#password-count"); // взяли количество паролей которые запрашивает пользователь
-const needHash = document.querySelector<HTMLInputElement>("#need-hash");
+const excludeAmbiguousInput = document.querySelector<HTMLInputElement>("#exclude-ambiguous");
 const passwordResult =
   document.querySelector<HTMLUListElement>("#password-results");
 const passwordHistory =
@@ -15,19 +15,15 @@ const errorMessage =
   document.querySelector<HTMLParagraphElement>("#error-message");
 const clearHistory =
   document.querySelector<HTMLButtonElement>("#clear-history");
-const hashSection = document.querySelector<HTMLElement>("#hash-section");
-const hashResults = document.querySelector<HTMLUListElement>("#hash-results");
 if (
   form === null ||
   lengthInput === null ||
   numbersOfPasswords === null ||
-  needHash === null ||
+  excludeAmbiguousInput === null ||
   passwordResult === null ||
   passwordHistory === null ||
   errorMessage === null ||
-  clearHistory === null ||
-  hashSection === null ||
-  hashResults === null
+  clearHistory === null 
 )
   throw new Error("Такого элемента на странице не существует"); //Проверка на существование элементов
 console.log("Все элементы успешно инициализированы");
@@ -36,8 +32,8 @@ form.addEventListener("submit", (event) => {
   console.log("Форма успешно отправлена");
   const dlina = lengthInput.valueAsNumber;
   const count = numbersOfPasswords.valueAsNumber;
-  const hash = needHash.checked;
-  console.log(dlina, count, hash);
+  const excludeAmbiguous = excludeAmbiguousInput.checked;
+  console.log(dlina, count, excludeAmbiguous);
   const difficultyInput = document.querySelector<HTMLInputElement>(
     "input[name='difficulty']:checked",
   );
@@ -65,23 +61,12 @@ form.addEventListener("submit", (event) => {
     length: dlina,
     count,
     difficulty,
-    needHash: hash,
+    excludeAmbiguous
   };
   console.log(generatorData);
   const testResponse: GeneratorResponse = {
-    passwords: ["password1", "password2", "password3"],
-    hashes: ["test-hash-1", "test-hash-2"],
+    passwords: ["password1", "password2", "password3"]
   };
   renderPasswords(passwordResult, testResponse.passwords);
-  if (
-    hash &&
-    testResponse.hashes !== undefined &&
-    testResponse.hashes.length > 0
-  ) {
-    hashSection.classList.remove("hidden");
-    renderPasswords(hashResults, testResponse.hashes);
-  } else {
-    hashResults.replaceChildren();
-    hashSection.classList.add("hidden");
   }
-});
+);
