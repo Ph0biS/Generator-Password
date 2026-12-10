@@ -9,3 +9,9 @@ export interface GeneratorResponse{
      passwords: string[],
      hashes?:string[]
 }
+export interface BackendGeneratorRequest{
+     len:number,
+     col:number,
+     dif:1|2|3,
+     hash:boolean
+}
