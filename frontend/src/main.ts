@@ -37,8 +37,16 @@ form.addEventListener("submit", (event) => {
   if (difficultyInput === null) {
     errorMessage.innerText = "Обязательно выберите сложность пароля";
     return;
+  } else {
+    errorMessage.innerText = "";
   }
-  else{
-     errorMessage.innerText = "";
-  }
+  const difficulty = difficultyInput.value;
+  console.log(difficulty);
+  const generatorData = {
+    length: dlina,
+    count,
+    difficulty,
+    needHash: hash,
+  };
+  console.log(generatorData);
 });
