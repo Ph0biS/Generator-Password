@@ -1,3 +1,5 @@
+import type { GeneratorRequest } from "./types";
+import { isDifficulty, isValidCount, isValidLength } from "./validation";
 const form = document.querySelector<HTMLFormElement>("#generator-form"); //взяли форму со страницы
 const lengthInput =
   document.querySelector<HTMLInputElement>("#password-length"); // взяли длину пароля
@@ -37,12 +39,22 @@ form.addEventListener("submit", (event) => {
   if (difficultyInput === null) {
     errorMessage.innerText = "Обязательно выберите сложность пароля";
     return;
-  } else {
-    errorMessage.innerText = "";
-  }
+  } 
   const difficulty = difficultyInput.value;
-  console.log(difficulty);
-  const generatorData = {
+  if (!isDifficulty(difficulty)) {
+    errorMessage.innerText = "Некорректная сложность пароля";
+    return;
+  }
+  if (!isValidLength(dlina)) {
+    errorMessage.innerText = "Длина пароля должна быть целым числом от 8 до 128";
+    return;
+  }
+  if (!isValidCount(count)) {
+    errorMessage.innerText = "Количество паролей должно быть целым числом от 1 до 100";
+    return;
+  }
+  errorMessage.innerText = "";
+  const generatorData: GeneratorRequest = {
     length: dlina,
     count,
     difficulty,
