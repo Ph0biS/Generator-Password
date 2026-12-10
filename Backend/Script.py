@@ -27,7 +27,6 @@ def gen_group(low,upp,dig,spec_sim,rep):
     return group
 
 
-
 def gen_pass(length,low,upp,dig,spec_sim,rep):
     group=gen_group(low,upp,dig,spec_sim,rep)
     passw = ""
