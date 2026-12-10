@@ -18,6 +18,6 @@ import type { GeneratorRequest,BackendGeneratorRequest } from "./types";
           len: data.length,
           col: data.count,
           dif: difficulty,
-          hash: data.needHash
+          rep: data.excludeAmbiguous
      };
 }

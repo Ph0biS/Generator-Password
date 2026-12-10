@@ -86,7 +86,7 @@
           </span>
         </label>
         <label class="col-span-3 cursor-pointer group">
-          <input type="checkbox" name="hash" id="need-hash" class="peer sr-only">
+          <input type="checkbox" name="excludeAmbiguous" id="exclude-ambiguous" class="peer sr-only">
           <span class="flex items-center justify-between gap-4
             w-full p-4 rounded-xl
             border border-[#334155] bg-[#0f172a]
@@ -98,10 +98,10 @@
           peer-focus-visible:ring-green-500">
             <span class="flex flex-col gap-1">
               <span class="font-bold text-[#f8fafc]">
-                Хеширование паролей
+                Исключение неоднозначных символов
               </span>
               <span class="text-sm text-[#94a3b8]">
-                Дополнительно получить хеши паролей
+                Дополнительно получить пароли с исключениями
               </span>
             </span>
             <span aria-hidden="true" class="relative w-12 h-7 shrink-0 rounded-full
@@ -133,7 +133,7 @@
       <section id="hash-section" class="hidden w-full bg-[#0f172a]
         border border-[#334155] rounded-xl p-4">
         <h2 class="text-xl font-bold mb-3 text-[#f8fafc]">
-          Хеши паролей
+          Исключения паролей
         </h2>
         <ul id="hash-results" class="grid gap-3 max-h-64 overflow-y-auto
         break-all font-mono text-sm text-[#22c55e]">
