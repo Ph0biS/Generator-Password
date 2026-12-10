@@ -1,23 +1,37 @@
 import string
 import random
-def gen_group(dif):
+def repeat(rep):
+    groups=[
+        string.ascii_lowercase,
+        string.ascii_uppercase,
+        string.digits,
+        string.punctuation
+    ]
+    if rep:
+        groups[0]=groups[0].replace('i','').replace('l','').replace('o','')
+        groups[1]=groups[1].replace('O','')
+        groups[2]=groups[2].replace('1','').replace('0','')
+    return groups
+
+def gen_group(dif,rep):
+    groups=repeat(rep)
     group = []
     if dif==1:
-        group.append(string.ascii_lowercase)
+        group.append(groups[0])
     elif dif==2:
-        group.append(string.ascii_lowercase)
-        group.append(string.ascii_uppercase)
-        group.append(string.digits)
+        group.append(groups[0])
+        group.append(groups[1])
+        group.append(groups[2])
     elif dif==3:
-        group.append(string.ascii_lowercase)
-        group.append(string.ascii_uppercase)
-        group.append(string.digits)
-        group.append(string.punctuation)
+        group.append(groups[0])
+        group.append(groups[1])
+        group.append(groups[2])
+        group.append(groups[3])
     return group
 
 
-def gen_pass(length,dif):
-    group=gen_group(dif)
+def gen_pass(length,dif,rep):
+    group=gen_group(dif,rep)
     passw = ""
     for i in range(len(group)):
         passw+= random.choice(group[i])
@@ -27,11 +41,13 @@ def gen_pass(length,dif):
         passw+=c
     passw=list(passw)
     random.shuffle(passw)
-    passw="".join(passw)
-    return passw
+    random.shuffle(passw)
+    random.shuffle(passw)
+    return "".join(passw)
 
-def col_pass(length,dif,col):
-    passwords=[]
+def col_pass(length,dif,col,passwords,rep):
     for x in range(col):
-        passwords.append(gen_pass(length,dif))
+        passwords.append(gen_pass(length,dif,rep))
     return passwords
+
+
