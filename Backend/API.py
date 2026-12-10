@@ -1,20 +1,11 @@
 from fastapi import FastAPI
-from pydantic import BaseModel, Field
+from Model import Setting
 from Script import col_pass
+
+
 app=FastAPI()
 
-class Setting(BaseModel):
-    len:int = Field(ge=4,le=128)
-    col:int = Field(ge=1,le=250)
-    dif:int = Field(ge=1,le=3)
-    rep:bool = False
-
-
-@app.post("/test")
+@app.post("/generate")
 def gen(settings:Setting):
-    return {
-        "len": settings.len,
-        "col": settings.col,
-        "dif": settings.dif,
-        "rep": settings.rep,
-    }
+    passwords=col_pass(settings.len,settings.low,settings.upp,settings.dig,settings.spec_sim,settings.col,settings.rep)
+    return {"passwords":passwords}
