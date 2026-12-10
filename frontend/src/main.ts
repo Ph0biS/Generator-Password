@@ -15,6 +15,8 @@ const errorMessage =
   document.querySelector<HTMLParagraphElement>("#error-message");
 const clearHistory =
   document.querySelector<HTMLButtonElement>("#clear-history");
+const hashSection = document.querySelector<HTMLElement>("#hash-section");
+const hashResults = document.querySelector<HTMLUListElement>("#hash-results");
 if (
   form === null ||
   lengthInput === null ||
@@ -23,7 +25,9 @@ if (
   passwordResult === null ||
   passwordHistory === null ||
   errorMessage === null ||
-  clearHistory === null
+  clearHistory === null ||
+  hashSection === null ||
+  hashResults === null
 )
   throw new Error("Такого элемента на странице не существует"); //Проверка на существование элементов
 console.log("Все элементы успешно инициализированы");
@@ -69,4 +73,15 @@ form.addEventListener("submit", (event) => {
     hashes: ["test-hash-1", "test-hash-2"],
   };
   renderPasswords(passwordResult, testResponse.passwords);
+  if (
+    hash &&
+    testResponse.hashes !== undefined &&
+    testResponse.hashes.length > 0
+  ) {
+    hashSection.classList.remove("hidden");
+    renderPasswords(hashResults, testResponse.hashes);
+  } else {
+    hashResults.replaceChildren();
+    hashSection.classList.add("hidden");
+  }
 });
