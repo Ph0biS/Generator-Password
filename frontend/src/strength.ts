@@ -11,9 +11,8 @@ const options = {
   },
 };
 const zxcvbn = new ZxcvbnFactory(options); //Создание экземпляра анализатора на основе объекта настроек
-export function getPasswordScore(password: string): number {
-  const result = zxcvbn.check(password); //Передаем пароль на проверку анализатору
-  return result.score; //Выводим оценку
+export interface PasswordAnalysis {
+  score: number;
 }
 export function getStrengthLabel(score: number): string {
   switch (score) {
@@ -39,4 +38,10 @@ export function getStrengthPercent(score: number): number {
 export function getStrengthColor(score: number): string {
   const colors = ["#ef4444", "#f97316", "#eab308", "#84cc16", "#22c55e"];
   return colors[score] ?? "#64748b";
+}
+export function analyzePassword(password: string): PasswordAnalysis {
+  const result = zxcvbn.check(password);
+  return {
+    score: result.score,
+  };
 }

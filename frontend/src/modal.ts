@@ -1,4 +1,4 @@
-import { getPasswordScore, getStrengthLabel,getStrengthPercent,getStrengthColor } from "./strength";
+import { analyzePassword, getStrengthLabel,getStrengthPercent,getStrengthColor } from "./strength";
 const passwordInspector =
   document.querySelector<HTMLDialogElement>("#passwordInspector");
 const inspectorClose =
@@ -40,12 +40,12 @@ if (inspectorStrengthBar === null) throw new Error("Элемент не иниц
 
   inspectorPassword.textContent = password;
   inspectorLength.textContent = String(password.length);
-  const result = getPasswordScore(password);
-  inspectorScore.textContent = String(result);
-  const strength = getStrengthLabel(result);
+  const result = analyzePassword(password);
+  inspectorScore.textContent = String(result.score);
+  const strength = getStrengthLabel(result.score);
   inspectorStrength.textContent = strength;
-  const width = getStrengthPercent(result);
-  const color = getStrengthColor(result);
+  const width = getStrengthPercent(result.score);
+  const color = getStrengthColor(result.score);
   inspectorStrengthBar.style.width=`${width}%`;
   inspectorStrengthBar.style.backgroundColor = color;
   inspectorStrength.style.color = color;
