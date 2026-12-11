@@ -1,4 +1,9 @@
-import { analyzePassword, getStrengthLabel,getStrengthPercent,getStrengthColor } from "./strength";
+import {
+  analyzePassword,
+  getStrengthLabel,
+  getStrengthPercent,
+  getStrengthColor,
+} from "./strength";
 const passwordInspector =
   document.querySelector<HTMLDialogElement>("#passwordInspector");
 const inspectorClose =
@@ -16,7 +21,12 @@ const inspectorScore =
 const inspectorStrength = document.querySelector<HTMLSpanElement>(
   "#inspector-strength",
 );
-const inspectorStrengthBar = document.querySelector<HTMLDivElement>("#inspector-strength-bar");
+const inspectorCrackTime = document.querySelector<HTMLParagraphElement>(
+  "#inspector-crack-time",
+);
+const inspectorStrengthBar = document.querySelector<HTMLDivElement>(
+  "#inspector-strength-bar",
+);
 if (
   passwordInspector === null ||
   inspectorClose === null ||
@@ -25,7 +35,8 @@ if (
   inspectorPassword === null ||
   inspectorScore == null ||
   inspectorStrength === null ||
-  inspectorStrengthBar === null
+  inspectorStrengthBar === null ||
+  inspectorCrackTime === null
 )
   throw new Error("Элементы не были инициализированы");
 console.log("Элементы успешно были инициализированы");
@@ -36,8 +47,10 @@ export function openInspector(password: string): void {
   if (inspectorLength === null) throw new Error("Элемент не инициализирован");
   if (inspectorScore === null) throw new Error("Элемент не инициализирован");
   if (inspectorStrength === null) throw new Error("Элемент не инициализирован");
-if (inspectorStrengthBar === null) throw new Error("Элемент не инициализирован");
-
+  if (inspectorStrengthBar === null)
+    throw new Error("Элемент не инициализирован");
+  if (inspectorCrackTime === null)
+    throw new Error("Элемент не инициализирован");
   inspectorPassword.textContent = password;
   inspectorLength.textContent = String(password.length);
   const result = analyzePassword(password);
@@ -46,10 +59,11 @@ if (inspectorStrengthBar === null) throw new Error("Элемент не иниц
   inspectorStrength.textContent = strength;
   const width = getStrengthPercent(result.score);
   const color = getStrengthColor(result.score);
-  inspectorStrengthBar.style.width=`${width}%`;
+  inspectorStrengthBar.style.width = `${width}%`;
   inspectorStrengthBar.style.backgroundColor = color;
   inspectorStrength.style.color = color;
-    if (!passwordInspector.open) passwordInspector.showModal();
+  inspectorCrackTime.textContent = result.estimatedTime;
+  if (!passwordInspector.open) passwordInspector.showModal();
 }
 function closeInspector(): void {
   if (passwordInspector === null)

@@ -1,18 +1,21 @@
 import { ZxcvbnFactory } from "@zxcvbn-ts/core";
 import * as common from "@zxcvbn-ts/language-common";
+import * as ru from "@zxcvbn-ts/language-ru";
 import * as en from "@zxcvbn-ts/language-en";
 const options = {
-  translations: en.translations, //Тексты рекомендаций
+  translations: ru.translations, //Тексты рекомендаций
   graphs: common.adjacencyGraphs, //Связь между клавишами клавиатуры
   dictionary: {
     //Spread словари известных слов и шаблонов
     ...common.dictionary,
-    ...en.dictionary,
+    ...ru.dictionary,
+    ...en.dictionary
   },
 };
 const zxcvbn = new ZxcvbnFactory(options); //Создание экземпляра анализатора на основе объекта настроек
 export interface PasswordAnalysis {
   score: number;
+  estimatedTime:string
 }
 export function getStrengthLabel(score: number): string {
   switch (score) {
@@ -43,5 +46,6 @@ export function analyzePassword(password: string): PasswordAnalysis {
   const result = zxcvbn.check(password);
   return {
     score: result.score,
+    estimatedTime: result.crackTimes.offlineSlowHashingXPerSecond.display
   };
 }
