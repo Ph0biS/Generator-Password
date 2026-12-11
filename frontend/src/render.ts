@@ -10,7 +10,7 @@ export function renderPasswords(
     button.type="button";
     button.textContent= password;
     button.className = "w-full text-left p-2 rounded-lg font-bold break-all cursor-pointer hover:bg-[#143326] hover:text-green-400 transition-colors";
-    button.addEventListener("click",openInspector);
+    button.addEventListener("click",() => openInspector(password));
     li.append(button);
     container.appendChild(li);
   });
