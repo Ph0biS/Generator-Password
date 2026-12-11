@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,6 +9,7 @@
   <script src="scripts/popup.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
+
 <body class="site-body bg-slate-900 text-slate-100 min-h-screen flex flex-col">
   <header class="site-header w-full border-b border-slate-700">
     <div class="header-inner max-w-7xl mx-auto px-6 py-4 flex flex-wrap items-center justify-between gap-4">
@@ -16,10 +18,13 @@
         <p class="brand-subtitle text-sm">Инструмент генерации паролей</p>
       </div>
       <span class="brand-marking font-mono text-xs">PASSWORD INSTRUMENT / SERIES 01</span>
-      <a class="github-key flex items-center gap-2 rounded-lg border border-slate-600 px-4 py-2" href="https://github.com/Ph0biS/Generator-Password" target="_blank" rel="noopener noreferrer">
+      <a class="github-key flex items-center gap-2 rounded-lg border border-slate-600 px-4 py-2"
+        href="https://github.com/Ph0biS/Generator-Password" target="_blank" rel="noopener noreferrer">
         <svg aria-hidden="true" class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
-<path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.17c-3.2.7-3.88-1.36-3.88-1.36-.53-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.74-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.16 1.18a10.96 10.96 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.77.11 3.06.74.81 1.19 1.84 1.19 3.1 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.18c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"></path>
-</svg>
+          <path
+            d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.17c-3.2.7-3.88-1.36-3.88-1.36-.53-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.74-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.16 1.18a10.96 10.96 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.77.11 3.06.74.81 1.19 1.84 1.19 3.1 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.18c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z">
+          </path>
+        </svg>
         <span>GitHub</span><span aria-hidden="true">↗</span>
       </a>
     </div>
@@ -41,8 +46,10 @@
                 <div class="rotary-scale"></div>
                 <div class="rotary-knob"><span class="rotary-pointer"></span></div>
               </div>
-              <input type="number" id="password-length" min="8" max="128" step="1" value="16" required class="rotary-readout w-full rounded-lg border border-slate-600 bg-slate-900 p-3 font-mono text-center">
-              <!-- Ползунок и синхронизацию добавим на этапе регуляторов. -->
+              <input type="number" id="password-length" min="8" max="128" step="1" value="16" required
+                class="rotary-readout w-full rounded-lg border border-slate-600 bg-slate-900 p-3 font-mono text-center">
+              <input type="range" id="length-range" class="rotary-range" min="8" max="128" step="1" value="16"
+                aria-label="Регулировка длины пароля">
               <div class="rotary-limits flex justify-between text-xs"><span>8</span><span>128</span></div>
             </div>
             <div class="rotary-control grid gap-2 min-w-0" data-rotary="count">
@@ -51,344 +58,361 @@
                 <div class="rotary-scale"></div>
                 <div class="rotary-knob"><span class="rotary-pointer"></span></div>
               </div>
-              <input type="number" id="password-count" min="1" max="250" step="1" value="1" required class="rotary-readout w-full rounded-lg border border-slate-600 bg-slate-900 p-3 font-mono text-center">
-              <!-- Ползунок и синхронизацию добавим на этапе регуляторов. -->
+              <input type="number" id="password-count" min="1" max="250" step="1" value="1" required
+                class="rotary-readout w-full rounded-lg border border-slate-600 bg-slate-900 p-3 font-mono text-center">
+              <input type="range" id="count-range" class="rotary-range" min="1" max="250" step="1" value="1"
+                aria-label="Регулировка количества паролей">
               <div class="rotary-limits flex justify-between text-xs"><span>1</span><span>250</span></div>
             </div>
           </div>
           <fieldset class="character-controls min-w-0">
             <legend class="module-title font-bold mb-3">Категории символов</legend>
             <div class="character-keys grid grid-cols-2 gap-3">
-            <label class="mechanical-key cursor-pointer">
-              <input type="checkbox" id="lowercase" name="lowercase" class="peer sr-only" checked>
-              <span class="key-face flex flex-col items-center gap-1 rounded-xl border border-slate-600 p-4 peer-checked:border-green-500 peer-checked:bg-green-900 peer-focus-visible:ring-2 peer-focus-visible:ring-green-500">
-                <span class="key-led" aria-hidden="true"></span>
-                <span class="key-symbol font-mono text-xl font-bold" aria-hidden="true">a–z</span>
-                <span class="key-label">Строчные</span>
-              </span>
-            </label>
-            <label class="mechanical-key cursor-pointer">
-              <input type="checkbox" id="uppercase" name="uppercase" class="peer sr-only">
-              <span class="key-face flex flex-col items-center gap-1 rounded-xl border border-slate-600 p-4 peer-checked:border-green-500 peer-checked:bg-green-900 peer-focus-visible:ring-2 peer-focus-visible:ring-green-500">
-                <span class="key-led" aria-hidden="true"></span>
-                <span class="key-symbol font-mono text-xl font-bold" aria-hidden="true">A–Z</span>
-                <span class="key-label">Прописные</span>
-              </span>
-            </label>
-            <label class="mechanical-key cursor-pointer">
-              <input type="checkbox" id="digits" name="digits" class="peer sr-only">
-              <span class="key-face flex flex-col items-center gap-1 rounded-xl border border-slate-600 p-4 peer-checked:border-green-500 peer-checked:bg-green-900 peer-focus-visible:ring-2 peer-focus-visible:ring-green-500">
-                <span class="key-led" aria-hidden="true"></span>
-                <span class="key-symbol font-mono text-xl font-bold" aria-hidden="true">0–9</span>
-                <span class="key-label">Цифры</span>
-              </span>
-            </label>
-            <label class="mechanical-key cursor-pointer">
-              <input type="checkbox" id="special-chars" name="specialChars" class="peer sr-only">
-              <span class="key-face flex flex-col items-center gap-1 rounded-xl border border-slate-600 p-4 peer-checked:border-green-500 peer-checked:bg-green-900 peer-focus-visible:ring-2 peer-focus-visible:ring-green-500">
-                <span class="key-led" aria-hidden="true"></span>
-                <span class="key-symbol font-mono text-xl font-bold" aria-hidden="true">#&amp;</span>
-                <span class="key-label">Спецсимволы</span>
-              </span>
-            </label>
+              <label class="mechanical-key cursor-pointer">
+                <input type="checkbox" id="lowercase" name="lowercase" class="peer sr-only" checked>
+                <span
+                  class="key-face flex flex-col items-center gap-1 rounded-xl border border-slate-600 p-4 peer-checked:border-green-500 peer-checked:bg-green-900 peer-focus-visible:ring-2 peer-focus-visible:ring-green-500">
+                  <span class="key-led" aria-hidden="true"></span>
+                  <span class="key-symbol font-mono text-xl font-bold" aria-hidden="true">a–z</span>
+                  <span class="key-label">Строчные</span>
+                </span>
+              </label>
+              <label class="mechanical-key cursor-pointer">
+                <input type="checkbox" id="uppercase" name="uppercase" class="peer sr-only">
+                <span
+                  class="key-face flex flex-col items-center gap-1 rounded-xl border border-slate-600 p-4 peer-checked:border-green-500 peer-checked:bg-green-900 peer-focus-visible:ring-2 peer-focus-visible:ring-green-500">
+                  <span class="key-led" aria-hidden="true"></span>
+                  <span class="key-symbol font-mono text-xl font-bold" aria-hidden="true">A–Z</span>
+                  <span class="key-label">Прописные</span>
+                </span>
+              </label>
+              <label class="mechanical-key cursor-pointer">
+                <input type="checkbox" id="digits" name="digits" class="peer sr-only">
+                <span
+                  class="key-face flex flex-col items-center gap-1 rounded-xl border border-slate-600 p-4 peer-checked:border-green-500 peer-checked:bg-green-900 peer-focus-visible:ring-2 peer-focus-visible:ring-green-500">
+                  <span class="key-led" aria-hidden="true"></span>
+                  <span class="key-symbol font-mono text-xl font-bold" aria-hidden="true">0–9</span>
+                  <span class="key-label">Цифры</span>
+                </span>
+              </label>
+              <label class="mechanical-key cursor-pointer">
+                <input type="checkbox" id="special-chars" name="specialChars" class="peer sr-only">
+                <span
+                  class="key-face flex flex-col items-center gap-1 rounded-xl border border-slate-600 p-4 peer-checked:border-green-500 peer-checked:bg-green-900 peer-focus-visible:ring-2 peer-focus-visible:ring-green-500">
+                  <span class="key-led" aria-hidden="true"></span>
+                  <span class="key-symbol font-mono text-xl font-bold" aria-hidden="true">#&amp;</span>
+                  <span class="key-label">Спецсимволы</span>
+                </span>
+              </label>
             </div>
           </fieldset>
           <label class="ambiguous-control cursor-pointer">
             <input type="checkbox" name="excludeAmbiguous" id="exclude-ambiguous" class="peer sr-only">
-            <span class="ambiguous-face flex items-center gap-3 rounded-lg border border-slate-600 p-3 peer-checked:border-green-500 peer-focus-visible:ring-2 peer-focus-visible:ring-green-500">
+            <span
+              class="ambiguous-face flex items-center gap-3 rounded-lg border border-slate-600 p-3 peer-checked:border-green-500 peer-focus-visible:ring-2 peer-focus-visible:ring-green-500">
               <span class="round-key" aria-hidden="true"><span class="key-led"></span>≠</span>
-              <span><span class="block font-bold">Исключить похожие символы</span><span class="block text-xs font-mono">0 / O · 1 / l / I</span></span>
+              <span><span class="block font-bold">Исключить похожие символы</span><span
+                  class="block text-xs font-mono">0 / O · 1 / l / I</span></span>
             </span>
           </label>
-          <button type="submit" id="generation" class="generate-key rounded-xl bg-green-500 text-slate-950 p-3 font-bold cursor-pointer"><span aria-hidden="true">▶</span> Сгенерировать</button>
+          <button type="submit" id="generation"
+            class="generate-key rounded-xl bg-green-500 text-slate-950 p-3 font-bold cursor-pointer"><span
+              aria-hidden="true">▶</span> Сгенерировать</button>
           <p id="error-message" class="text-red-400 font-bold" role="alert"></p>
         </form>
-        <section class="results-panel digital-display min-w-0 rounded-xl border border-slate-600 bg-slate-950 p-4" aria-labelledby="results-title">
+        <section class="results-panel digital-display min-w-0 rounded-xl border border-slate-600 bg-slate-950 p-4"
+          aria-labelledby="results-title">
           <h2 id="results-title" class="module-title font-mono font-bold mb-3">02 / Результаты</h2>
           <ul id="password-results" class="grid gap-3 max-h-96 overflow-y-auto break-all"></ul>
           <p class="display-hint text-xs mt-3">Нажмите на пароль для анализа.</p>
         </section>
       </div>
-      <section class="history-panel digital-display min-w-0 rounded-xl border border-slate-600 bg-slate-950 p-4" aria-labelledby="history-title">
+      <section class="history-panel digital-display min-w-0 rounded-xl border border-slate-600 bg-slate-950 p-4"
+        aria-labelledby="history-title">
         <div class="display-heading flex flex-wrap justify-between items-center gap-3 mb-3">
           <h2 id="history-title" class="module-title font-mono font-bold">03 / История паролей</h2>
-          <button type="button" id="clear-history" class="display-key rounded border border-slate-600 p-2 cursor-pointer">Очистить историю</button>
+          <button type="button" id="clear-history"
+            class="display-key rounded border border-slate-600 p-2 cursor-pointer">Очистить историю</button>
         </div>
         <ul id="password-history" class="grid gap-3 max-h-64 overflow-y-auto break-all"></ul>
       </section>
       <!-- Скрытый старый модуль сохраняем до проверки зависимостей. -->
       <section class="hidden w-full bg-[#0f172a] border border-[#334155] rounded-xl p-4" id="hash-section">
-<h2 class="text-xl font-bold mb-3 text-[#f8fafc]">
+        <h2 class="text-xl font-bold mb-3 text-[#f8fafc]">
           Исключения паролей
         </h2>
-<ul class="grid gap-3 max-h-64 overflow-y-auto break-all font-mono text-sm text-[#22c55e]" id="hash-results">
-</ul>
-</section>
+        <ul class="grid gap-3 max-h-64 overflow-y-auto break-all font-mono text-sm text-[#22c55e]" id="hash-results">
+        </ul>
+      </section>
     </section>
   </main>
   <footer class="site-footer w-full max-w-7xl mx-auto px-6 py-4">
     <div class="footer-plate flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-600 p-4">
       <small class="copyright font-mono">© DefPass 2026</small>
-      <button type="button" class="document-key cursor-pointer" onclick="openPopup('offerPopup')"><span class="document-code font-mono" aria-hidden="true">DOC.01</span> Оферта</button>
-      <button type="button" class="document-key cursor-pointer" onclick="openPopup('policyPopup')"><span class="document-code font-mono" aria-hidden="true">DOC.02</span> Политика конфиденциальности</button>
+      <button type="button" class="document-key cursor-pointer" onclick="openPopup('offerPopup')"><span
+          class="document-code font-mono" aria-hidden="true">DOC.01</span> Оферта</button>
+      <button type="button" class="document-key cursor-pointer" onclick="openPopup('policyPopup')"><span
+          class="document-code font-mono" aria-hidden="true">DOC.02</span> Политика конфиденциальности</button>
     </div>
   </footer>
 
-<dialog id="offerPopup" class="document-popup">
-  <div class="document-popup-header">
-    <h2 class="text-xl font-bold">Оферта</h2>
-    <button onclick="closePopup('offerPopup')" class="text-slate-400 hover:text-white text-2xl">
-      &times;
-    </button>
-  </div>
-  <div class="document-popup-content p-6 text-sm text-slate-300 leading-7 space-y-6">
-    <h3 class="text-lg font-bold text-white">ПРЕАМБУЛА</h3>
-    <p>
-      Настоящий многоуровневый регламентирующий документ
-      (далее – «Оферта», «Настоящий Регламент»,
-      «Учебный Казус № 01/2026») представляет собой
-      безусловное, безотзывное, но при этом в высшей
-      степени условное предложение неопределённому кругу
-      лиц (далее – «Акцептант», «Испытуемый», «Лицо,
-      нажавшее кнопку»), вступивший в фактическое
-      взаимодействие с программно-интерфейсным стендом
-      «Пока никак» (далее – «Стенд»).
-    </p>
-    <div>
-      <h3 class="text-base font-bold text-white mb-2">
-        Статья 1. Предмет оферты и квалификация действий.
-      </h3>
-      <p class="mb-3">
-        1.1. Предметом Настоящей Оферты является предоставление
-        Акцептанту возможности наблюдать отображение наборов
-        символов, формируемых в рамках учебного проекта по
-        дисциплине «Алгоритмы и структуры данных» с использованием
-        стандартного модуля random в Python (реализация алгоритма
-        Вихря Марсенна) и его клиентских аналогов, без возникновения
-        у Сторон каких-либо имущественных, деликтных, гарантийных
-        или иных притязаний, выходящих за пределы здравого смысла
-        и учебного зачёта.
-      </p>
+  <dialog id="offerPopup" class="document-popup">
+    <div class="document-popup-header">
+      <h2 class="text-xl font-bold">Оферта</h2>
+      <button onclick="closePopup('offerPopup')" class="text-slate-400 hover:text-white text-2xl">
+        &times;
+      </button>
+    </div>
+    <div class="document-popup-content p-6 text-sm text-slate-300 leading-7 space-y-6">
+      <h3 class="text-lg font-bold text-white">ПРЕАМБУЛА</h3>
       <p>
-        1.2. Фактом полного, безоговорочного и сопряжённого
-        с риском непонимания Акцепта Настоящей Оферты признаётся
-        любое прикосновение курсора, пальца, стилуса или иного
-        манипулятора к элементам интерфейса Стенда, включая,
-        но не ограничиваясь: смена уровней сложности, установка
-        флагов алфавита, нажатие кнопки генерации пароля.
+        Настоящий многоуровневый регламентирующий документ
+        (далее – «Оферта», «Настоящий Регламент»,
+        «Учебный Казус № 01/2026») представляет собой
+        безусловное, безотзывное, но при этом в высшей
+        степени условное предложение неопределённому кругу
+        лиц (далее – «Акцептант», «Испытуемый», «Лицо,
+        нажавшее кнопку»), вступивший в фактическое
+        взаимодействие с программно-интерфейсным стендом
+        «Пока никак» (далее – «Стенд»).
       </p>
-    </div>
-    <div>
-      <h3 class="text-base font-bold text-white mb-2">
-        Статья 2. Псевдослучайность, де-юре и де-факто
-      </h3>
-      <p class="mb-3">
-        2.1. Стороны исходят из того, что последовательности,
-        генерируемые посредством стандартного псевдослучайного
-        генератора random, являются детерминированными по своей
-        математической природе при фиксации исходного состояния
-        (seed), хотя визуально воспринимаются Акцептантом как
-        непредсказуемые. Указанное расхождение между субъективным
-        восприятием и объективной детерминированностью не образует
-        существенного заблуждения в смысле гражданского законодательства.
-      </p>
-      <p>
-        2.2. Никакое положение Настоящей Оферты не может
-        толковаться как обещание вечной стойкости, абсолютной
-        неподверженности перебору, квантовой неуязвимости или
-        защиты от человеческой забывчивости. В случае если
-        Акцептант запишет сгенерированную строку на стикере,
-        приклеенным куда-либо, ответственность за последствия
-        физического акта возлагается исключительно на гравитацию
-        и офисную среду.
-      </p>
-    </div>
-    <div>
-      <h3 class="text-base font-bold text-white mb-2">
-        Статья 3. Ограничение ответственности и петля оговорок.
-      </h3>
-      <p class="mb-3">
-        3.1. Создатели Стенда освобождаются от ответственности
-        за любые прямые, косвенные, побочные, упущенные,
-        гипотетические и воображаемые убытки, возникшие
-        в связи с применением или невозможностью применения
-        результатов работы Стенда, за исключением случаев,
-        когда иное прямо следует из императивных норм, которые
-        в свою очередь не отменяют действия пунктов 3.2 и 3.3
-        Настоящей Оферты.
-      </p>
-      <p class="mb-3">
-        3.2. Пункт 3.1 Действует в полном объёме даже тогда,
-        когда Акцептант считает, что пункт 3.1 не должен
-        действовать ввиду особых обстоятельств, за исключением
-        случая, когда особые обстоятельства прямо предусмотрены
-        отдельным приложением, подписанным всеми участниками
-        учебной команды и скреплённым сургучной печатью
-        (отсутствует).
-      </p>
-      <p>
-        3.3. Все споры, разногласия и философские дискуссии
-        относительно формулы сложности E = L * Log2(N) –
-        штрафы подлежат урегулированию путём повторного
-        запуска генератора и сверки расчётов в уме.
-      </p>
-    </div>
-  </div>
-  <div class="document-popup-footer">
-    <button onclick="closePopup('offerPopup')"
-      class="px-5 py-2 bg-green-500 hover:bg-green-400 text-slate-950 font-semibold rounded-lg transition">
-      Закрыть
-    </button>
-  </div>
-</dialog>
-<dialog id="policyPopup" class="document-popup">
-  <div class="document-popup-header">
-    <h2 class="text-xl font-bold">Политика обработки сведений</h2>
-    <button onclick="closePopup('policyPopup')" class="text-slate-400 hover:text-white text-2xl">
-      &times;
-    </button>
-  </div>
-  <div class="document-popup-content p-6 text-sm text-slate-300 leading-7 space-y-6">
-    <h3 class="text-lg font-bold text-white">
-      ПОЛИТИКА ОБРАБОТКИ, НЕОБРАБОТКИ И УСЛОВНОЙ ЗАЩИТЫ СВЕДЕНИЙ
-    </h3>
-    <div>
-      <h3 class="text-base font-bold text-white mb-2">
-        Статья 1. Общие положения и парадокс нулевого следа
-      </h3>
-      <p class="mb-3">
-        1.1. Настоящая Политика обработки и защиты данных
-        (далее – «Политика») разработана в целях формального
-        соблюдения принципов прозрачности, минимизации
-        и процедурной полноты при эксплуатации учебного
-        веб-интерфейса «DefPass».
-      </p>
-      <p>
-        1.2. Ключевой особенностью архитектуры Стенда является
-        отсутствие постоянной базы данных для хранения
-        сгенерированных или проверяемых строк. Таким образом,
-        Стенд обрабатывает сведения ровно настолько, насколько
-        это необходимо для их мгновенного отображения на экране
-        и вычисления числовых показателей сложности, после чего
-        не сохраняет их в постоянном хранилище.
-      </p>
-    </div>
-    <div>
-      <h3 class="text-base font-bold text-white mb-2">
-        Статья 2. Категории взаимодействующих данных
-      </h3>
-      <p class="mb-3">
-        2.1. В процессе работы с интерфейсом могут задействоваться
-        следующие категории сведений: (a) параметры конфигурации,
-        выбранные Акцептантом (длина строки, выбор сложности);
-        (б) введённая или сгенерированная символьная
-        последовательность в оперативной памяти клиентского
-        окружения; (в) технические заголовки и параметры HTTP-
-        запроса при обращении к серверному обработчику на Python.
-      </p>
-      <p>
-        2.2. Акцептанту настоятельно рекомендуется не вводить
-        в поле модуля аудита действующие пароли от банковских
-        счетов, государственных сервисов, корпоративных
-        почтовых ящиков или иных критически значимых ресурсов,
-        если он не готов принять на себя риск их ввода
-        в стороннем учебном программном обеспечении.
-      </p>
-    </div>
-    <div>
-      <h3 class="text-base font-bold text-white mb-2">
-        Статья 3. Сроки хранения, уничтожение и заключительные положения
-      </h3>
-      <p class="mb-3">
-        3.1. Срок хранения сгенерированной строки в оперативном
-        буфере отображения ограничивается моментом следующей
-        генерации, переключения вкладки, закрытия окна браузера
-        либо наступления тепловой смерти вселенной, в зависимости
-        от того, какое из указанных событий наступит ранее.
-      </p>
-      <p>
-        3.2. Настоящая Политика вступает в силу с момента её
-        публикации в составе интерфейса Стенда и действует
-        бессрочно в рамках учебного семестра, если не будет
-        изменена новой редакцией без предварительного
-        персонального извещения каждого Акцептанта заказным письмом.
-      </p>
-    </div>
-  </div>
-  <div class="document-popup-footer">
-    <button onclick="closePopup('policyPopup')"
-      class="px-5 py-2 bg-green-500 hover:bg-green-400 text-slate-950 font-semibold rounded-lg transition">
-      Закрыть
-    </button>
-  </div>
-</dialog>
-<dialog id="passwordInspector" class="document-popup" aria-labelledby="inspector-title">
-  <div class="document-popup-header">
-    <h2 id="inspector-title" class="text-xl font-bold">
-      Анализ пароля
-    </h2>
-    <button type="button" id="inspector-close" aria-label="Закрыть окно"
-      class="text-slate-400 hover:text-white text-2xl cursor-pointer">
-      &times;
-    </button>
-  </div>
-  <div class="document-popup-content p-6 space-y-5">
-    <div class="bg-[#111827] border border-[#334155] rounded-xl p-4">
-      <p class="text-sm text-[#94a3b8] mb-2">
-        Выбранный пароль
-      </p>
-      <p id="inspector-password" class="font-mono font-bold text-center break-all">
-        —
-      </p>
-    </div>
-    <div class="space-y-3">
-      <div class="flex justify-between">
-        <h3 class="font-bold">Надёжность пароля</h3>
-        <span id="inspector-strength" class="font-bold">
-          —
-        </span>
-      </div>
-      <div class="w-full h-2 bg-[#334155] rounded-full overflow-hidden">
-        <div id="inspector-strength-bar" class="h-full w-0 bg-green-500 rounded-full transition-all duration-300"></div>
-      </div>
-    </div>
-    <div class="grid grid-cols-2 gap-3">
-      <div class="bg-[#111827] rounded-xl p-4">
-        <p class="text-sm text-[#94a3b8]">Длина пароля</p>
-        <p id="inspector-length" class="text-2xl font-bold">
-          —
+      <div>
+        <h3 class="text-base font-bold text-white mb-2">
+          Статья 1. Предмет оферты и квалификация действий.
+        </h3>
+        <p class="mb-3">
+          1.1. Предметом Настоящей Оферты является предоставление
+          Акцептанту возможности наблюдать отображение наборов
+          символов, формируемых в рамках учебного проекта по
+          дисциплине «Алгоритмы и структуры данных» с использованием
+          стандартного модуля random в Python (реализация алгоритма
+          Вихря Марсенна) и его клиентских аналогов, без возникновения
+          у Сторон каких-либо имущественных, деликтных, гарантийных
+          или иных притязаний, выходящих за пределы здравого смысла
+          и учебного зачёта.
+        </p>
+        <p>
+          1.2. Фактом полного, безоговорочного и сопряжённого
+          с риском непонимания Акцепта Настоящей Оферты признаётся
+          любое прикосновение курсора, пальца, стилуса или иного
+          манипулятора к элементам интерфейса Стенда, включая,
+          но не ограничиваясь: смена уровней сложности, установка
+          флагов алфавита, нажатие кнопки генерации пароля.
         </p>
       </div>
-      <div class="bg-[#111827] rounded-xl p-4">
-        <p class="text-sm text-[#94a3b8]">Оценка</p>
-        <p id="inspector-score" class="text-2xl font-bold">
-          —
+      <div>
+        <h3 class="text-base font-bold text-white mb-2">
+          Статья 2. Псевдослучайность, де-юре и де-факто
+        </h3>
+        <p class="mb-3">
+          2.1. Стороны исходят из того, что последовательности,
+          генерируемые посредством стандартного псевдослучайного
+          генератора random, являются детерминированными по своей
+          математической природе при фиксации исходного состояния
+          (seed), хотя визуально воспринимаются Акцептантом как
+          непредсказуемые. Указанное расхождение между субъективным
+          восприятием и объективной детерминированностью не образует
+          существенного заблуждения в смысле гражданского законодательства.
+        </p>
+        <p>
+          2.2. Никакое положение Настоящей Оферты не может
+          толковаться как обещание вечной стойкости, абсолютной
+          неподверженности перебору, квантовой неуязвимости или
+          защиты от человеческой забывчивости. В случае если
+          Акцептант запишет сгенерированную строку на стикере,
+          приклеенным куда-либо, ответственность за последствия
+          физического акта возлагается исключительно на гравитацию
+          и офисную среду.
+        </p>
+      </div>
+      <div>
+        <h3 class="text-base font-bold text-white mb-2">
+          Статья 3. Ограничение ответственности и петля оговорок.
+        </h3>
+        <p class="mb-3">
+          3.1. Создатели Стенда освобождаются от ответственности
+          за любые прямые, косвенные, побочные, упущенные,
+          гипотетические и воображаемые убытки, возникшие
+          в связи с применением или невозможностью применения
+          результатов работы Стенда, за исключением случаев,
+          когда иное прямо следует из императивных норм, которые
+          в свою очередь не отменяют действия пунктов 3.2 и 3.3
+          Настоящей Оферты.
+        </p>
+        <p class="mb-3">
+          3.2. Пункт 3.1 Действует в полном объёме даже тогда,
+          когда Акцептант считает, что пункт 3.1 не должен
+          действовать ввиду особых обстоятельств, за исключением
+          случая, когда особые обстоятельства прямо предусмотрены
+          отдельным приложением, подписанным всеми участниками
+          учебной команды и скреплённым сургучной печатью
+          (отсутствует).
+        </p>
+        <p>
+          3.3. Все споры, разногласия и философские дискуссии
+          относительно формулы сложности E = L * Log2(N) –
+          штрафы подлежат урегулированию путём повторного
+          запуска генератора и сверки расчётов в уме.
         </p>
       </div>
     </div>
-    <div class="bg-[#111827] rounded-xl p-4 space-y-2">
-      <h3 class="font-bold">Оценочное время подбора</h3>
-      <p id="inspector-crack-time" class="text-xl font-bold text-green-400">
-        —
-      </p>
-      <p class="text-xs text-[#94a3b8]">
-        Оценка зависит от условий подбора
-        и не гарантирует безопасность пароля.
-      </p>
+    <div class="document-popup-footer">
+      <button onclick="closePopup('offerPopup')"
+        class="px-5 py-2 bg-green-500 hover:bg-green-400 text-slate-950 font-semibold rounded-lg transition">
+        Закрыть
+      </button>
     </div>
-    <div class="space-y-3">
-      <h3 class="font-bold">Состав пароля</h3>
-      <ul id="inspector-character-types" class="grid gap-2 text-sm"></ul>
+  </dialog>
+  <dialog id="policyPopup" class="document-popup">
+    <div class="document-popup-header">
+      <h2 class="text-xl font-bold">Политика обработки сведений</h2>
+      <button onclick="closePopup('policyPopup')" class="text-slate-400 hover:text-white text-2xl">
+        &times;
+      </button>
     </div>
-  </div>
-  <div class="document-popup-footer">
-    <button type="button" id="inspector-close-footer" class="px-5 py-2 bg-green-500 hover:bg-green-400
+    <div class="document-popup-content p-6 text-sm text-slate-300 leading-7 space-y-6">
+      <h3 class="text-lg font-bold text-white">
+        ПОЛИТИКА ОБРАБОТКИ, НЕОБРАБОТКИ И УСЛОВНОЙ ЗАЩИТЫ СВЕДЕНИЙ
+      </h3>
+      <div>
+        <h3 class="text-base font-bold text-white mb-2">
+          Статья 1. Общие положения и парадокс нулевого следа
+        </h3>
+        <p class="mb-3">
+          1.1. Настоящая Политика обработки и защиты данных
+          (далее – «Политика») разработана в целях формального
+          соблюдения принципов прозрачности, минимизации
+          и процедурной полноты при эксплуатации учебного
+          веб-интерфейса «DefPass».
+        </p>
+        <p>
+          1.2. Ключевой особенностью архитектуры Стенда является
+          отсутствие постоянной базы данных для хранения
+          сгенерированных или проверяемых строк. Таким образом,
+          Стенд обрабатывает сведения ровно настолько, насколько
+          это необходимо для их мгновенного отображения на экране
+          и вычисления числовых показателей сложности, после чего
+          не сохраняет их в постоянном хранилище.
+        </p>
+      </div>
+      <div>
+        <h3 class="text-base font-bold text-white mb-2">
+          Статья 2. Категории взаимодействующих данных
+        </h3>
+        <p class="mb-3">
+          2.1. В процессе работы с интерфейсом могут задействоваться
+          следующие категории сведений: (a) параметры конфигурации,
+          выбранные Акцептантом (длина строки, выбор сложности);
+          (б) введённая или сгенерированная символьная
+          последовательность в оперативной памяти клиентского
+          окружения; (в) технические заголовки и параметры HTTP-
+          запроса при обращении к серверному обработчику на Python.
+        </p>
+        <p>
+          2.2. Акцептанту настоятельно рекомендуется не вводить
+          в поле модуля аудита действующие пароли от банковских
+          счетов, государственных сервисов, корпоративных
+          почтовых ящиков или иных критически значимых ресурсов,
+          если он не готов принять на себя риск их ввода
+          в стороннем учебном программном обеспечении.
+        </p>
+      </div>
+      <div>
+        <h3 class="text-base font-bold text-white mb-2">
+          Статья 3. Сроки хранения, уничтожение и заключительные положения
+        </h3>
+        <p class="mb-3">
+          3.1. Срок хранения сгенерированной строки в оперативном
+          буфере отображения ограничивается моментом следующей
+          генерации, переключения вкладки, закрытия окна браузера
+          либо наступления тепловой смерти вселенной, в зависимости
+          от того, какое из указанных событий наступит ранее.
+        </p>
+        <p>
+          3.2. Настоящая Политика вступает в силу с момента её
+          публикации в составе интерфейса Стенда и действует
+          бессрочно в рамках учебного семестра, если не будет
+          изменена новой редакцией без предварительного
+          персонального извещения каждого Акцептанта заказным письмом.
+        </p>
+      </div>
+    </div>
+    <div class="document-popup-footer">
+      <button onclick="closePopup('policyPopup')"
+        class="px-5 py-2 bg-green-500 hover:bg-green-400 text-slate-950 font-semibold rounded-lg transition">
+        Закрыть
+      </button>
+    </div>
+  </dialog>
+  <dialog id="passwordInspector" class="document-popup" aria-labelledby="inspector-title">
+    <div class="document-popup-header">
+      <h2 id="inspector-title" class="text-xl font-bold">
+        Анализ пароля
+      </h2>
+      <button type="button" id="inspector-close" aria-label="Закрыть окно"
+        class="text-slate-400 hover:text-white text-2xl cursor-pointer">
+        &times;
+      </button>
+    </div>
+    <div class="document-popup-content p-6 space-y-5">
+      <div class="bg-[#111827] border border-[#334155] rounded-xl p-4">
+        <p class="text-sm text-[#94a3b8] mb-2">
+          Выбранный пароль
+        </p>
+        <p id="inspector-password" class="font-mono font-bold text-center break-all">
+          —
+        </p>
+      </div>
+      <div class="space-y-3">
+        <div class="flex justify-between">
+          <h3 class="font-bold">Надёжность пароля</h3>
+          <span id="inspector-strength" class="font-bold">
+            —
+          </span>
+        </div>
+        <div class="w-full h-2 bg-[#334155] rounded-full overflow-hidden">
+          <div id="inspector-strength-bar" class="h-full w-0 bg-green-500 rounded-full transition-all duration-300">
+          </div>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div class="bg-[#111827] rounded-xl p-4">
+          <p class="text-sm text-[#94a3b8]">Длина пароля</p>
+          <p id="inspector-length" class="text-2xl font-bold">
+            —
+          </p>
+        </div>
+        <div class="bg-[#111827] rounded-xl p-4">
+          <p class="text-sm text-[#94a3b8]">Оценка</p>
+          <p id="inspector-score" class="text-2xl font-bold">
+            —
+          </p>
+        </div>
+      </div>
+      <div class="bg-[#111827] rounded-xl p-4 space-y-2">
+        <h3 class="font-bold">Оценочное время подбора</h3>
+        <p id="inspector-crack-time" class="text-xl font-bold text-green-400">
+          —
+        </p>
+        <p class="text-xs text-[#94a3b8]">
+          Оценка зависит от условий подбора
+          и не гарантирует безопасность пароля.
+        </p>
+      </div>
+      <div class="space-y-3">
+        <h3 class="font-bold">Состав пароля</h3>
+        <ul id="inspector-character-types" class="grid gap-2 text-sm"></ul>
+      </div>
+    </div>
+    <div class="document-popup-footer">
+      <button type="button" id="inspector-close-footer" class="px-5 py-2 bg-green-500 hover:bg-green-400
       text-slate-950 font-semibold rounded-lg
       transition cursor-pointer">
-      Закрыть
-    </button>
-  </div>
-</dialog>
+        Закрыть
+      </button>
+    </div>
+  </dialog>
   <script type="module" src="/src/main.ts"></script>
 </body>
+
 </html>

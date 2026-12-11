@@ -2,6 +2,7 @@ import type { GeneratorRequest, GeneratorResponse } from "./types";
 import { isValidCount, isValidLength, isValidSelection } from "./validation";
 import { renderPasswords } from "./render";
 import { generatePasswords } from "./api";
+import { initRotaryKnob } from "./components/rotary-knob";
 const form = document.querySelector<HTMLFormElement>("#generator-form"); //взяли форму со страницы
 const lengthInput =
   document.querySelector<HTMLInputElement>("#password-length"); // взяли длину пароля
@@ -22,6 +23,7 @@ const uppercaseInput = document.querySelector<HTMLInputElement>("#uppercase");
 const digitsInput = document.querySelector<HTMLInputElement>("#digits");
 const specialCharsInput =
   document.querySelector<HTMLInputElement>("#special-chars");
+document.querySelectorAll<HTMLElement>(".rotary-control").forEach(initRotaryKnob);
 if (
   form === null ||
   lengthInput === null ||
@@ -75,5 +77,5 @@ form.addEventListener("submit", async (event) => {
   };
   console.log(generatorData);
   const result = await generatePasswords(generatorData);
-  renderPasswords(passwordResult, result.passwords)
+  renderPasswords(passwordResult, result.passwords);
 });
