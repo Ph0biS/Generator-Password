@@ -1,0 +1,32 @@
+:root {
+     --color-page: #eeede7;
+     --color-body: #d6d4cc;
+     --color-recess: #c6c5bc;
+     --color-key: #f3f2eb;
+     --color-border: #a6a69c;
+     --color-text: #35372f;
+     --color-display: #141b10;
+     --color-accent: #bdf566;
+     --color-segment: #303c27;
+     --font-ui: system-ui, -apple-system, sans-serif;
+     --font-mono: "JetBrains Mono", "Consolas", monospace;
+     --radius-shell: 18px;
+     --radius-panel: 12px;
+     --radius-key: 8px;
+     --radius-round: 50%;
+     --shadow-shell:
+          0 12px 30px rgba(0, 0, 0, 0.12),
+          inset 0 1px 0 rgba(255, 255, 255, 0.8);
+     --shadow-key:
+          0 4px 0 #a6a69c,
+          0 6px 8px rgba(0, 0, 0, 0.15),
+          inset 0 1px 0 rgba(255, 255, 255, 0.9);
+     --shadow-inset:
+          inset 0 3px 6px rgba(0, 0, 0, 0.25);
+     --transition-fast: 120ms;
+     --transition-normal: 220ms;
+     --transition-slow: 350ms;
+     --layout-max-width: 1120px;
+     --layout-gap: 16px;
+     --panel-padding: 20px;
+}
