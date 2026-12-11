@@ -9,13 +9,20 @@ const options = {
     //Spread словари известных слов и шаблонов
     ...common.dictionary,
     ...ru.dictionary,
-    ...en.dictionary
+    ...en.dictionary,
   },
 };
 const zxcvbn = new ZxcvbnFactory(options); //Создание экземпляра анализатора на основе объекта настроек
 export interface PasswordAnalysis {
   score: number;
-  estimatedTime:string
+  estimatedTime: string;
+  characterTypes:PasswordCharacterTypes
+}
+export interface PasswordCharacterTypes {
+  hasLowercase: boolean;
+  hasUppercase: boolean;
+  hasDigits: boolean;
+  hasSpecialChars: boolean;
 }
 export function getStrengthLabel(score: number): string {
   switch (score) {
@@ -44,8 +51,24 @@ export function getStrengthColor(score: number): string {
 }
 export function analyzePassword(password: string): PasswordAnalysis {
   const result = zxcvbn.check(password);
+  const characterTypes = getPasswordCharacterTypes(password)
   return {
     score: result.score,
-    estimatedTime: result.crackTimes.offlineSlowHashingXPerSecond.display
+    estimatedTime: result.crackTimes.offlineSlowHashingXPerSecond.display,
+    characterTypes
+  };
+}
+export function getPasswordCharacterTypes(
+  password: string,
+): PasswordCharacterTypes {
+  const hasLowercase = /[a-z]/.test(password);
+  const hasUppercase = /[A-Z]/.test(password);
+  const hasDigits = /[0-9]/.test(password);
+  const hasSpecialChars = /[^a-zA-Z0-9\s]/.test(password);
+  return {
+    hasLowercase,
+    hasUppercase,
+    hasDigits,
+    hasSpecialChars,
   };
 }
