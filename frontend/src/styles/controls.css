@@ -1,0 +1,190 @@
+.mechanical-key {
+    display: block;
+    padding-bottom: 5px;
+    cursor: pointer;
+}
+
+.mechanical-key .key-face {
+    position: relative;
+    min-height: 84px;
+    justify-content: center;
+    background: linear-gradient(180deg, #faf9f2, #e2e1d8);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-key);
+    box-shadow: var(--shadow-key);
+    transition:
+        transform var(--transition-fast) ease,
+        box-shadow var(--transition-fast) ease,
+        background var(--transition-fast) ease;
+}
+
+.mechanical-key:hover .key-face {
+    background: var(--color-key);
+}
+
+.mechanical-key input:checked + .key-face,
+.mechanical-key:active .key-face {
+    transform: translateY(4px);
+    background: linear-gradient(180deg, #deddd4, #cecec3);
+    border-color: var(--color-border);
+    box-shadow:
+        inset 0 2px 4px rgba(0, 0, 0, 0.15),
+        0 1px 0 #a6a69c;
+}
+
+.mechanical-key .key-led {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #555b4d;
+    box-shadow: 0 0 0 2px #a6a69c;
+    transition: background var(--transition-fast) ease,
+        box-shadow var(--transition-fast) ease;
+}
+
+.mechanical-key input:checked + .key-face .key-led {
+    background: var(--color-accent);
+    box-shadow:
+        0 0 0 2px #929589,
+        0 0 8px var(--color-accent);
+}
+
+.key-symbol {
+    font-family: var(--font-mono);
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.key-label {
+    font-size: 12px;
+    color: #686b60;
+}
+
+.mechanical-key input:focus-visible + .key-face {
+    outline: 2px solid #769d40;
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mechanical-key .key-face,
+    .mechanical-key .key-led {
+        transition: none;
+    }
+}
+.ambiguous-control {
+    display: block;
+    cursor: pointer;
+}
+
+.ambiguous-control .ambiguous-face {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 8px 0;
+    background: transparent;
+    border: none;
+}
+
+.ambiguous-control .round-key {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 64px;
+    height: 64px;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid var(--color-border);
+    background: linear-gradient(180deg, #faf9f2, #cecec3);
+    color: var(--color-text);
+    font-family: var(--font-mono);
+    font-size: 28px;
+    font-weight: 700;
+    box-shadow: var(--shadow-key);
+    transition:
+        transform var(--transition-fast) ease,
+        box-shadow var(--transition-fast) ease;
+}
+
+.round-key .key-led {
+    position: absolute;
+    top: 9px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #555b4d;
+    box-shadow: 0 0 0 2px #a6a69c;
+}
+
+#exclude-ambiguous:checked + .ambiguous-face .round-key,
+.ambiguous-control:active .round-key {
+    transform: translateY(4px);
+    box-shadow: var(--shadow-inset);
+}
+
+#exclude-ambiguous:checked + .ambiguous-face .key-led {
+    background: var(--color-accent);
+    box-shadow:
+        0 0 0 2px #929589,
+        0 0 8px var(--color-accent);
+}
+
+#exclude-ambiguous:focus-visible + .ambiguous-face .round-key {
+    outline: 2px solid #769d40;
+    outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .round-key {
+        transition: none;
+    }
+}
+#generation {
+    min-height: 52px;
+    padding: 14px 20px;
+    background: linear-gradient(180deg, #d2ff92, #a5d850);
+    color: #28371a;
+    border: 1px solid #8ba951;
+    border-radius: var(--radius-key);
+    font-weight: 750;
+    letter-spacing: 0.3px;
+    box-shadow:
+        0 5px 0 #789747,
+        0 8px 12px rgba(0, 0, 0, 0.12),
+        inset 0 2px 0 rgba(255, 255, 255, 0.6);
+    cursor: pointer;
+    transition:
+        transform var(--transition-fast) ease,
+        box-shadow var(--transition-fast) ease,
+        background var(--transition-fast) ease;
+}
+
+#generation:hover {
+    background: linear-gradient(180deg, #e0ffad, #bdf566);
+}
+
+#generation:active {
+    transform: translateY(4px);
+    scale: 1;
+    box-shadow:
+        0 1px 0 #789747,
+        inset 0 2px 5px rgba(0, 0, 0, 0.15);
+}
+
+#generation:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #generation {
+        transition: none;
+    }
+}
