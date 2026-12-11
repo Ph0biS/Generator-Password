@@ -1,0 +1,124 @@
+.site-body {
+     background: var(--color-page);
+     color: var(--color-text);
+     font-family: var(--font-ui);
+}
+
+.site-header {
+     max-width: var(--layout-max-width);
+     margin: 24px auto 0;
+     background: var(--color-body);
+     border: 1px solid var(--color-border);
+     border-radius: var(--radius-panel);
+     box-shadow: var(--shadow-shell);
+}
+
+.header-inner {
+     padding: 18px 24px;
+}
+
+.brand-name {
+     font-size: 32px;
+     font-weight: 800;
+     letter-spacing: -1.5px;
+     line-height: 1;
+}
+
+.brand-dot {
+     color: #769d40;
+}
+
+.brand-subtitle {
+     margin-top: 8px;
+     font-size: 13px;
+     opacity: 0.7;
+}
+
+.brand-marking {
+     font-family: var(--font-mono);
+     font-size: 11px;
+     letter-spacing: 1px;
+     opacity: 0.65;
+}
+
+.github-key {
+     display: inline-flex;
+     align-items: center;
+     justify-content: center;
+     gap: 10px;
+     padding: 10px 18px;
+     background: linear-gradient(180deg,
+               var(--color-key),
+               var(--color-body));
+     color: var(--color-text);
+     border: 1px solid var(--color-border);
+     border-radius: var(--radius-key);
+     box-shadow: var(--shadow-key);
+     font-size: 14px;
+     font-weight: 600;
+     text-decoration: none;
+     transition:
+          transform var(--transition-fast) ease,
+          box-shadow var(--transition-fast) ease,
+          background var(--transition-fast) ease;
+}
+
+.github-key:hover {
+     background: var(--color-key);
+}
+
+.github-key:active {
+     transform: translateY(3px);
+     box-shadow: var(--shadow-inset);
+}
+
+.site-footer {
+     max-width: var(--layout-max-width);
+     margin: 24px auto;
+     padding: 0;
+}
+
+.footer-plate {
+     display: flex;
+     align-items: center;
+     justify-content: space-between;
+     gap: 20px;
+     padding: 16px 24px;
+     background: var(--color-body);
+     border: 1px solid var(--color-border);
+     border-radius: var(--radius-panel);
+     box-shadow: var(--shadow-shell);
+}
+
+.copyright {
+     font-family: var(--font-mono);
+     font-size: 12px;
+     font-weight: 600;
+     color: var(--color-text);
+}
+
+.document-key {
+     display: flex;
+     flex-direction: column;
+     align-items: flex-start;
+     gap: 4px;
+     padding: 6px 20px;
+     border-left: 1px solid var(--color-border);
+     font-size: 13px;
+     font-weight: 600;
+     color: var(--color-text);
+     cursor: pointer;
+     transition: opacity var(--transition-fast) ease;
+}
+
+.document-key:hover {
+     opacity: 0.65;
+}
+
+.document-code {
+     font-family: var(--font-mono);
+     font-size: 10px;
+     font-weight: 400;
+     letter-spacing: 1px;
+     opacity: 0.65;
+}
