@@ -82,12 +82,12 @@ const matchesConfig = (config: PresetConfig): boolean => {
 const syncActivePreset = (): void => {
   presetButtons.forEach((button) => {
     const isActive = button.getAttribute("aria-pressed") === "true";
-    if(!isActive)return;
+    if (!isActive) return;
     const presetName = button.dataset.preset;
     const result = isPresetName(presetName);
     if (!result) return;
     const config = PRESETS[presetName];
-    if(!matchesConfig(config))deactivatePresets();
+    if (!matchesConfig(config)) deactivatePresets();
   });
 };
 presetButtons.forEach((button) => {

@@ -16,7 +16,7 @@ const zxcvbn = new ZxcvbnFactory(options); //Создание экземпляр
 export interface PasswordAnalysis {
   score: number;
   estimatedTime: string;
-  characterTypes:PasswordCharacterTypes
+  characterTypes: PasswordCharacterTypes;
 }
 export interface PasswordCharacterTypes {
   hasLowercase: boolean;
@@ -51,11 +51,11 @@ export function getStrengthColor(score: number): string {
 }
 export function analyzePassword(password: string): PasswordAnalysis {
   const result = zxcvbn.check(password);
-  const characterTypes = getPasswordCharacterTypes(password)
+  const characterTypes = getPasswordCharacterTypes(password);
   return {
     score: result.score,
     estimatedTime: result.crackTimes.offlineSlowHashingXPerSecond.display,
-    characterTypes
+    characterTypes,
   };
 }
 export function getPasswordCharacterTypes(

@@ -26,6 +26,6 @@ export const PRESETS: Record<PresetName, PresetConfig> = {
     excludeAmbiguous: true,
   },
 };
-export function isPresetName(value:string|undefined):value is PresetName{
-     return value === "standard" || value === "strong" || value === "maximum";
+export function isPresetName(value: string | undefined): value is PresetName {
+  return value === "standard" || value === "strong" || value === "maximum";
 }

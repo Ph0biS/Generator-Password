@@ -28,7 +28,7 @@ export function initRotaryKnob(container: HTMLElement): void {
       }),
     );
   };
-  
+
   range.addEventListener("input", () => {
     updateValue(range.valueAsNumber);
   });

@@ -10,5 +10,5 @@ export function isValidSelection(
   digits: boolean,
   specialChars: boolean,
 ) {
-    return lowercase||uppercase||digits||specialChars;
+  return lowercase || uppercase || digits || specialChars;
 }

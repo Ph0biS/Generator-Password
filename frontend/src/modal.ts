@@ -100,7 +100,9 @@ function renderCharacterTypes(
     li.append(labelSpan, statusSpan);
     li.className =
       "flex items-center justify-between bg-[#111827] rounded-lg px-4 py-3";
-    statusSpan.className = item.present ? "text-green-400 font-bold" : "text-red-400 font-bold";
+    statusSpan.className = item.present
+      ? "text-green-400 font-bold"
+      : "text-red-400 font-bold";
     container.append(li);
   });
 }

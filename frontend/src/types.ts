@@ -19,4 +19,4 @@ export interface BackendGeneratorRequest {
   spec_sim: boolean;
   rep: boolean;
 }
-export type PresetConfig = Omit<GeneratorRequest, "count">
+export type PresetConfig = Omit<GeneratorRequest, "count">;

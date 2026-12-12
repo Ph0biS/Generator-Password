@@ -1,16 +1,26 @@
 {
      "cSpell.words": [
+          "бандла",
+          "коммитьте",
           "Марсенна",
           "НЕОБРАБОТКИ",
           "неподверженности",
+          "пресета",
+          "пресетов",
           "Псевдослучайность",
           "DEFPASS",
           "dlina",
+          "ECONNREFUSED",
+          "EPERM",
+          "fastapi",
           "lowcase",
+          "noproxy",
           "nums",
           "passw",
           "rotarychange",
           "specchars",
+          "uvicorn",
+          "venv",
           "viewbox"
      ]
 }
