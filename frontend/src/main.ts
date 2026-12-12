@@ -24,6 +24,7 @@ const digitsInput = document.querySelector<HTMLInputElement>("#digits");
 const specialCharsInput =
   document.querySelector<HTMLInputElement>("#special-chars");
 document.querySelectorAll<HTMLElement>(".rotary-control").forEach(initRotaryKnob);
+const passwordTotal = document.querySelector<HTMLSpanElement>("#password-total");
 if (
   form === null ||
   lengthInput === null ||
@@ -36,7 +37,9 @@ if (
   lowercaseInput === null ||
   uppercaseInput === null ||
   digitsInput === null ||
-  specialCharsInput === null
+  specialCharsInput === null ||
+  passwordTotal === null
+
 )
   throw new Error("Такого элемента на странице не существует"); //Проверка на существование элементов
 console.log("Все элементы успешно инициализированы");
@@ -78,4 +81,5 @@ form.addEventListener("submit", async (event) => {
   console.log(generatorData);
   const result = await generatePasswords(generatorData);
   renderPasswords(passwordResult, result.passwords);
+  passwordTotal.textContent = String(result.passwords.length).padStart(3,"0");
 });

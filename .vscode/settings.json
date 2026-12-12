@@ -4,10 +4,12 @@
           "НЕОБРАБОТКИ",
           "неподверженности",
           "Псевдослучайность",
+          "DEFPASS",
           "dlina",
           "lowcase",
           "nums",
           "passw",
-          "specchars"
+          "specchars",
+          "viewbox"
      ]
 }

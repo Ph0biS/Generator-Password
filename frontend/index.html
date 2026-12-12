@@ -120,23 +120,36 @@
               aria-hidden="true">▶</span> Сгенерировать</button>
           <p id="error-message" class="text-red-400 font-bold" role="alert"></p>
         </form>
-        <section class="results-panel digital-display min-w-0 rounded-xl border border-slate-600 bg-slate-950 p-4"
-          aria-labelledby="results-title">
-          <h2 id="results-title" class="module-title font-mono font-bold mb-3">02 / Результаты</h2>
-          <ul id="password-results" class="grid gap-3 max-h-96 overflow-y-auto break-all"></ul>
-          <p class="display-hint text-xs mt-3">Нажмите на пароль для анализа.</p>
+        <section class="results-panel digital-display" aria-labelledby="results-title">
+          <div class="display-heading">
+            <h2 id="results-title" class="module-title">
+              02 / Результаты
+            </h2>
+            <span class="display-status">READY</span>
+          </div>
+          <ul id="password-results" class="grid gap-3 max-h-96 overflow-y-auto break-all is-compact"></ul>
+          <div class="display-footer">
+            <p class="display-hint">
+              Нажмите на пароль для анализа.
+            </p>
+            <span class="display-counter">
+              TOTAL: <span id="password-total">000</span>
+            </span>
+          </div>
         </section>
       </div>
-      <section class="history-panel digital-display min-w-0 rounded-xl border border-slate-600 bg-slate-950 p-4"
-        aria-labelledby="history-title">
-        <div class="display-heading flex flex-wrap justify-between items-center gap-3 mb-3">
-          <h2 id="history-title" class="module-title font-mono font-bold">03 / История паролей</h2>
-          <button type="button" id="clear-history"
-            class="display-key rounded border border-slate-600 p-2 cursor-pointer">Очистить историю</button>
+      <section class="history-panel digital-display" aria-labelledby="history-title">
+        <div class="display-heading">
+          <h2 id="history-title" class="module-title">
+            03 / История паролей
+          </h2>
+          <button type="button" id="clear-history" class="display-key">
+            Очистить историю
+          </button>
         </div>
         <ul id="password-history" class="grid gap-3 max-h-64 overflow-y-auto break-all"></ul>
       </section>
-      <!-- Скрытый старый модуль сохраняем до проверки зависимостей. -->
+
       <section class="hidden w-full bg-[#0f172a] border border-[#334155] rounded-xl p-4" id="hash-section">
         <h2 class="text-xl font-bold mb-3 text-[#f8fafc]">
           Исключения паролей
@@ -155,7 +168,6 @@
           class="document-code font-mono" aria-hidden="true">DOC.02</span> Политика конфиденциальности</button>
     </div>
   </footer>
-
   <dialog id="offerPopup" class="document-popup">
     <div class="document-popup-header">
       <h2 class="text-xl font-bold">Оферта</h2>
