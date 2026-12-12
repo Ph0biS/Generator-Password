@@ -1,7 +1,10 @@
-import type { GeneratorRequest, GeneratorResponse } from "./types";
+import type { GeneratorRequest, PresetConfig } from "./types";
 import { isValidCount, isValidLength, isValidSelection } from "./validation";
 import { renderPasswords } from "./render";
 import { generatePasswords } from "./api";
+import { PRESETS, isPresetName } from "./presets";
+import { initRotaryKnob } from "./components/rotary-knob";
+
 const form = document.querySelector<HTMLFormElement>("#generator-form"); //взяли форму со страницы
 const lengthInput =
   document.querySelector<HTMLInputElement>("#password-length"); // взяли длину пароля
@@ -11,33 +14,114 @@ const excludeAmbiguousInput =
   document.querySelector<HTMLInputElement>("#exclude-ambiguous");
 const passwordResult =
   document.querySelector<HTMLUListElement>("#password-results");
-const passwordHistory =
-  document.querySelector<HTMLUListElement>("#password-history");
 const errorMessage =
   document.querySelector<HTMLParagraphElement>("#error-message");
-const clearHistory =
-  document.querySelector<HTMLButtonElement>("#clear-history");
 const lowercaseInput = document.querySelector<HTMLInputElement>("#lowercase");
 const uppercaseInput = document.querySelector<HTMLInputElement>("#uppercase");
 const digitsInput = document.querySelector<HTMLInputElement>("#digits");
 const specialCharsInput =
   document.querySelector<HTMLInputElement>("#special-chars");
+document
+  .querySelectorAll<HTMLElement>(".rotary-control")
+  .forEach(initRotaryKnob);
+const passwordTotal =
+  document.querySelector<HTMLSpanElement>("#password-total");
+const presetButtons =
+  document.querySelectorAll<HTMLButtonElement>(".preset-key");
+
 if (
   form === null ||
   lengthInput === null ||
   numbersOfPasswords === null ||
   excludeAmbiguousInput === null ||
   passwordResult === null ||
-  passwordHistory === null ||
   errorMessage === null ||
-  clearHistory === null ||
   lowercaseInput === null ||
   uppercaseInput === null ||
   digitsInput === null ||
-  specialCharsInput === null
+  specialCharsInput === null ||
+  passwordTotal === null ||
+  presetButtons.length !== 3
 )
   throw new Error("Такого элемента на странице не существует"); //Проверка на существование элементов
 console.log("Все элементы успешно инициализированы");
+
+const defaultConfig: PresetConfig = {
+  length: lengthInput.valueAsNumber,
+  lowercase: lowercaseInput.checked,
+  uppercase: uppercaseInput.checked,
+  digits: digitsInput.checked,
+  specialChars: specialCharsInput.checked,
+  excludeAmbiguous: excludeAmbiguousInput.checked,
+};
+
+const applyConfig = (config: PresetConfig): void => {
+  lengthInput.valueAsNumber = config.length;
+  lowercaseInput.checked = config.lowercase;
+  uppercaseInput.checked = config.uppercase;
+  digitsInput.checked = config.digits;
+  specialCharsInput.checked = config.specialChars;
+  excludeAmbiguousInput.checked = config.excludeAmbiguous;
+  lengthInput.dispatchEvent(new Event("input", { bubbles: true }));
+};
+const deactivatePresets = (): void => {
+  presetButtons.forEach((button) => {
+    button.setAttribute("aria-pressed", "false");
+  });
+};
+const matchesConfig = (config: PresetConfig): boolean => {
+  return (
+    lengthInput.valueAsNumber === config.length &&
+    lowercaseInput.checked === config.lowercase &&
+    uppercaseInput.checked === config.uppercase &&
+    digitsInput.checked === config.digits &&
+    specialCharsInput.checked === config.specialChars &&
+    excludeAmbiguousInput.checked === config.excludeAmbiguous
+  );
+};
+const syncActivePreset = (): void => {
+  presetButtons.forEach((button) => {
+    const isActive = button.getAttribute("aria-pressed") === "true";
+    if(!isActive)return;
+    const presetName = button.dataset.preset;
+    const result = isPresetName(presetName);
+    if (!result) return;
+    const config = PRESETS[presetName];
+    if(!matchesConfig(config))deactivatePresets();
+  });
+};
+presetButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    const presetName = button.dataset.preset;
+    const result = isPresetName(presetName);
+    if (!result) return;
+    const config = PRESETS[presetName];
+    const isActive = button.getAttribute("aria-pressed") === "true";
+    if (isActive) {
+      applyConfig(defaultConfig);
+      button.setAttribute("aria-pressed", "false");
+      return;
+    }
+    applyConfig(config);
+    presetButtons.forEach((presetButton) => {
+      if (presetButton === button)
+        presetButton.setAttribute("aria-pressed", "true");
+      else presetButton.setAttribute("aria-pressed", "false");
+    });
+  });
+});
+form.addEventListener("rotarychange", (event) => {
+  const target = event.target;
+  if (!(target instanceof HTMLElement)) return;
+  const result = target.dataset.rotary;
+  if (result !== "length") return;
+  syncActivePreset();
+});
+form.addEventListener("input", (event) => {
+  if (event.isTrusted === false) return;
+  if (event.target === numbersOfPasswords) return;
+  syncActivePreset();
+});
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
   console.log("Форма успешно отправлена");
@@ -75,5 +159,6 @@ form.addEventListener("submit", async (event) => {
   };
   console.log(generatorData);
   const result = await generatePasswords(generatorData);
-  renderPasswords(passwordResult, result.passwords)
+  renderPasswords(passwordResult, result.passwords);
+  passwordTotal.textContent = String(result.passwords.length).padStart(3, "0");
 });
