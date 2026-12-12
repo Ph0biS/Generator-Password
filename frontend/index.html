@@ -30,10 +30,6 @@
     </div>
   </header>
   <main class="site-main w-full max-w-7xl mx-auto flex-1 p-4 sm:p-6">
-    <div class="page-intro mb-6">
-      <h1 class="text-2xl font-bold">Генератор паролей</h1>
-      <p>Настройте параметры и получите результат.</p>
-    </div>
     <section class="instrument rounded-2xl border border-slate-600 p-4 grid gap-4" aria-label="Панель генератора">
       <div class="instrument-heading font-mono text-xs">DEFPASS / SERIES 01</div>
       <div class="instrument-modules grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -138,16 +134,33 @@
           </div>
         </section>
       </div>
-      <section class="history-panel digital-display" aria-labelledby="history-title">
-        <div class="display-heading">
-          <h2 id="history-title" class="module-title">
-            03 / История паролей
-          </h2>
-          <button type="button" id="clear-history" class="display-key">
-            Очистить историю
+      <section class="presets-panel" aria-labelledby="presets-title">
+        <h2 id="presets-title" class="module-title">
+          03 / Режимы генерации
+        </h2>
+
+        <div class="preset-keys">
+          <button type="button" class="preset-key" data-preset="standard" aria-pressed="false">
+            <span class="preset-led" aria-hidden="true"></span>
+            <span class="preset-name">STANDARD</span>
+            <span class="preset-value">16</span>
+            <span class="preset-description">Стандартный</span>
+          </button>
+
+          <button type="button" class="preset-key" data-preset="strong" aria-pressed="false">
+            <span class="preset-led" aria-hidden="true"></span>
+            <span class="preset-name">STRONG</span>
+            <span class="preset-value">32</span>
+            <span class="preset-description">Усиленный</span>
+          </button>
+
+          <button type="button" class="preset-key" data-preset="maximum" aria-pressed="false">
+            <span class="preset-led" aria-hidden="true"></span>
+            <span class="preset-name">MAXIMUM</span>
+            <span class="preset-value">128</span>
+            <span class="preset-description">Максимальный</span>
           </button>
         </div>
-        <ul id="password-history" class="grid gap-3 max-h-64 overflow-y-auto break-all"></ul>
       </section>
 
       <section class="hidden w-full bg-[#0f172a] border border-[#334155] rounded-xl p-4" id="hash-section">

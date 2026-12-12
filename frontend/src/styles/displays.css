@@ -83,8 +83,7 @@
     outline-offset: 3px;
 }
 
-#password-results,
-#password-history {
+#password-results {
     scrollbar-width: thin;
     scrollbar-color: #536345 transparent;
     margin-top: 16px;
@@ -109,8 +108,7 @@
     margin-top: auto;
     padding-top: 16px;
 }
-#password-results:empty::before,
-#password-history:empty::before {
+#password-results:empty::before {
     display: grid;
     place-items: center;
     min-height: 100px;
@@ -123,10 +121,6 @@
 
 #password-results:empty::before {
     content: "[ Ожидание генерации ]";
-}
-
-#password-history:empty::before {
-    content: "[ История пока пуста ]";
 }
 
 #password-results:empty {

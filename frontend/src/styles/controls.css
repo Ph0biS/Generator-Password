@@ -310,3 +310,115 @@
           transition: none;
      }
 }
+.presets-panel {
+  min-width: 0;
+  padding: var(--panel-padding);
+  background: var(--color-recess);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-inset);
+}
+
+.presets-panel .module-title {
+  margin-bottom: 18px;
+}
+
+.preset-keys {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  padding-bottom: 5px;
+}
+
+.preset-key {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 18px 12px;
+  background: linear-gradient(145deg, #faf9f2, #deddd4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-key);
+  box-shadow: var(--shadow-key);
+  color: var(--color-text);
+  cursor: pointer;
+  transition:
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast),
+    background var(--transition-fast);
+}
+
+.preset-name {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.preset-value {
+  font-family: var(--font-mono);
+  font-size: 32px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.preset-description {
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+.preset-led {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #929589;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.preset-key:hover {
+  background: linear-gradient(145deg, #ffffff, #e8e7de);
+}
+
+.preset-key:active,
+.preset-key[aria-pressed="true"] {
+  transform: translateY(4px);
+  box-shadow:
+    0 0 0 #a6a69c,
+    inset 0 3px 6px rgba(0, 0, 0, 0.2),
+    inset 0 1px 2px rgba(0, 0, 0, 0.1);
+  background: linear-gradient(145deg, #c6c5bc, #deddd4);
+}
+
+.preset-key[aria-pressed="true"] .preset-led {
+  background: var(--color-accent);
+  box-shadow: 0 0 8px #769d40;
+}
+
+.preset-key:focus-visible {
+  outline: 2px solid #769d40;
+  outline-offset: 4px;
+}
+
+@media (max-width: 480px) {
+  .preset-keys {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .preset-key {
+    padding: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preset-key {
+    transition: none;
+  }
+}
