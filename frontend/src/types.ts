@@ -20,3 +20,4 @@ export interface BackendGeneratorRequest {
   rep: boolean;
 }
 export type PresetConfig = Omit<GeneratorRequest, "count">;
+export type ThemeName = "industrial" | "graphite" | "retro" ; 
