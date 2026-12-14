@@ -211,68 +211,39 @@
           </p>
         </div>
       </section>
-      <section class="hidden w-full bg-[#0f172a] border border-[#334155] rounded-xl p-4" id="hash-section">
-        <h2 class="text-xl font-bold mb-3 text-[#f8fafc]">
-          Исключения паролей
-        </h2>
-        <ul class="grid gap-3 max-h-64 overflow-y-auto break-all font-mono text-sm text-[#22c55e]" id="hash-results">
-        </ul>
-      </section>
-    </section>
-  </main>
-  <footer class="site-footer w-full max-w-7xl mx-auto px-6 py-4">
-    <div class="footer-plate flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-600 p-4">
-      <small class="copyright font-mono">© DefPass 2026</small>
-      <button type="button" class="document-key cursor-pointer" onclick="openPopup('offerPopup')">
-        <span class="document-code font-mono" aria-hidden="true">DOC.01</span>
-        Оферта
-      </button>
-      <button type="button" class="document-key cursor-pointer" onclick="openPopup('policyPopup')">
-        <span class="document-code font-mono" aria-hidden="true">DOC.02</span>
-        Политика конфиденциальности
-      </button>
-    </div>
-  </footer>
-  <dialog id="offerPopup" class="document-popup">
-    <div class="document-popup-header">
-      <h2 class="text-xl font-bold">Оферта</h2>
-      <button onclick="closePopup('offerPopup')" class="text-slate-400 hover:text-white text-2xl">
-        &times;
-      </button>
-    </div>
-    <div class="document-popup-content p-6 text-sm text-slate-300 leading-7 space-y-6">
-      <h3 class="text-lg font-bold text-white">ПРЕАМБУЛА</h3>
-      <p>
-        Настоящий многоуровневый регламентирующий документ (далее – «Оферта»,
-        «Настоящий Регламент», «Учебный Казус № 01/2026») представляет собой
-        безусловное, безотзывное, но при этом в высшей степени условное
-        предложение неопределённому кругу лиц (далее – «Акцептант»,
-        «Испытуемый», «Лицо, нажавшее кнопку»), вступивший в фактическое
-        взаимодействие с программно-интерфейсным стендом «Пока никак» (далее –
-        «Стенд»).
-      </p>
-      <div>
-        <h3 class="text-base font-bold text-white mb-2">
-          Статья 1. Предмет оферты и квалификация действий.
-        </h3>
-        <p class="mb-3">
-          1.1. Предметом Настоящей Оферты является предоставление Акцептанту
-          возможности наблюдать отображение наборов символов, формируемых в
-          рамках учебного проекта по дисциплине «Алгоритмы и структуры данных»
-          с использованием стандартного модуля random в Python (реализация
-          алгоритма Вихря Марсенна) и его клиентских аналогов, без
-          возникновения у Сторон каких-либо имущественных, деликтных,
-          гарантийных или иных притязаний, выходящих за пределы здравого
-          смысла и учебного зачёта.
-        </p>
-        <p>
-          1.2. Фактом полного, безоговорочного и сопряжённого с риском
-          непонимания Акцепта Настоящей Оферты признаётся любое прикосновение
-          курсора, пальца, стилуса или иного манипулятора к элементам
-          интерфейса Стенда, включая, но не ограничиваясь: смена уровней
-          сложности, установка флагов алфавита, нажатие кнопки генерации
-          пароля.
-        </p>
+    </main>
+    <footer class="site-footer w-full max-w-7xl mx-auto px-6 py-4">
+      <div
+        class="footer-plate flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-600 p-4"
+      >
+        <small class="copyright font-mono">© DefPass 2026</small>
+        <button
+          type="button"
+          class="document-key cursor-pointer"
+          onclick="openPopup('offerPopup')"
+        >
+          <span class="document-code font-mono" aria-hidden="true">DOC.01</span>
+          Оферта
+        </button>
+        <button
+          type="button"
+          class="document-key cursor-pointer"
+          onclick="openPopup('policyPopup')"
+        >
+          <span class="document-code font-mono" aria-hidden="true">DOC.02</span>
+          Политика конфиденциальности
+        </button>
+      </div>
+    </footer>
+    <dialog id="offerPopup" class="document-popup technical-background">
+      <div class="document-popup-header">
+        <h2 class="text-xl font-bold">Оферта</h2>
+        <button
+          onclick="closePopup('offerPopup')"
+          class="text-slate-400 hover:text-white text-2xl"
+        >
+          &times;
+        </button>
       </div>
       <div>
         <h3 class="text-base font-bold text-white mb-2">
@@ -324,43 +295,16 @@
           путём повторного запуска генератора и сверки расчётов в уме.
         </p>
       </div>
-    </div>
-    <div class="document-popup-footer">
-      <button onclick="closePopup('offerPopup')"
-        class="px-5 py-2 bg-green-500 hover:bg-green-400 text-slate-950 font-semibold rounded-lg transition">
-        Закрыть
-      </button>
-    </div>
-  </dialog>
-  <dialog id="policyPopup" class="document-popup">
-    <div class="document-popup-header">
-      <h2 class="text-xl font-bold">Политика обработки сведений</h2>
-      <button onclick="closePopup('policyPopup')" class="text-slate-400 hover:text-white text-2xl">
-        &times;
-      </button>
-    </div>
-    <div class="document-popup-content p-6 text-sm text-slate-300 leading-7 space-y-6">
-      <h3 class="text-lg font-bold text-white">
-        ПОЛИТИКА ОБРАБОТКИ, НЕОБРАБОТКИ И УСЛОВНОЙ ЗАЩИТЫ СВЕДЕНИЙ
-      </h3>
-      <div>
-        <h3 class="text-base font-bold text-white mb-2">
-          Статья 1. Общие положения и парадокс нулевого следа
-        </h3>
-        <p class="mb-3">
-          1.1. Настоящая Политика обработки и защиты данных (далее –
-          «Политика») разработана в целях формального соблюдения принципов
-          прозрачности, минимизации и процедурной полноты при эксплуатации
-          учебного веб-интерфейса «DefPass».
-        </p>
-        <p>
-          1.2. Ключевой особенностью архитектуры Стенда является отсутствие
-          постоянной базы данных для хранения сгенерированных или проверяемых
-          строк. Таким образом, Стенд обрабатывает сведения ровно настолько,
-          насколько это необходимо для их мгновенного отображения на экране и
-          вычисления числовых показателей сложности, после чего не сохраняет
-          их в постоянном хранилище.
-        </p>
+    </dialog>
+    <dialog id="policyPopup" class="document-popup technical-background">
+      <div class="document-popup-header">
+        <h2 class="text-xl font-bold">Политика обработки сведений</h2>
+        <button
+          onclick="closePopup('policyPopup')"
+          class="text-slate-400 hover:text-white text-2xl"
+        >
+          &times;
+        </button>
       </div>
       <div>
         <h3 class="text-base font-bold text-white mb-2">
