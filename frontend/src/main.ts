@@ -5,6 +5,7 @@ import { generatePasswords } from "./api";
 import { PRESETS, isPresetName } from "./presets";
 import { initRotaryKnob } from "./components/rotary-knob";
 import { calculateAlphabetSize, calculateEntropy } from "./entropy";
+import "./theme";
 
 const form = document.querySelector<HTMLFormElement>("#generator-form"); //взяли форму со страницы
 const lengthInput =
