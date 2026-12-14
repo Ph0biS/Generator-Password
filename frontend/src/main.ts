@@ -97,6 +97,7 @@ const applyConfig = (config: PresetConfig): void => {
   digitsInput.checked = config.digits;
   specialCharsInput.checked = config.specialChars;
   excludeAmbiguousInput.checked = config.excludeAmbiguous;
+  updateEntropyDisplay();
   lengthInput.dispatchEvent(new Event("input", { bubbles: true }));
 };
 const deactivatePresets = (): void => {
@@ -151,11 +152,13 @@ form.addEventListener("rotarychange", (event) => {
   const result = target.dataset.rotary;
   if (result !== "length") return;
   syncActivePreset();
+  updateEntropyDisplay()
 });
 form.addEventListener("input", (event) => {
   if (event.isTrusted === false) return;
   if (event.target === numbersOfPasswords) return;
   syncActivePreset();
+  updateEntropyDisplay()
 });
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
