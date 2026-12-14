@@ -4,6 +4,7 @@ import { renderPasswords } from "./render";
 import { generatePasswords } from "./api";
 import { PRESETS, isPresetName } from "./presets";
 import { initRotaryKnob } from "./components/rotary-knob";
+import { calculateAlphabetSize, calculateEntropy } from "./entropy";
 
 const form = document.querySelector<HTMLFormElement>("#generator-form"); //взяли форму со страницы
 const lengthInput =
@@ -28,7 +29,13 @@ const passwordTotal =
   document.querySelector<HTMLSpanElement>("#password-total");
 const presetButtons =
   document.querySelectorAll<HTMLButtonElement>(".preset-key");
-
+const entropyValue = document.querySelector<HTMLSpanElement>("#entropy-value");
+const entropyProgress =
+  document.querySelector<HTMLProgressElement>("#entropy-progress");
+const entropyAlphabet =
+  document.querySelector<HTMLSpanElement>("#entropy-alphabet");
+const entropyLength =
+  document.querySelector<HTMLSpanElement>("#entropy-length");
 if (
   form === null ||
   lengthInput === null ||
@@ -41,7 +48,11 @@ if (
   digitsInput === null ||
   specialCharsInput === null ||
   passwordTotal === null ||
-  presetButtons.length !== 3
+  presetButtons.length !== 3 ||
+  entropyValue === null ||
+  entropyProgress === null ||
+  entropyAlphabet === null ||
+  entropyLength === null
 )
   throw new Error("Такого элемента на странице не существует"); //Проверка на существование элементов
 console.log("Все элементы успешно инициализированы");
@@ -54,7 +65,31 @@ const defaultConfig: PresetConfig = {
   specialChars: specialCharsInput.checked,
   excludeAmbiguous: excludeAmbiguousInput.checked,
 };
-
+const updateEntropyDisplay = (): void => {
+  const length = lengthInput.valueAsNumber;
+  const lowercase = lowercaseInput.checked;
+  const uppercase = uppercaseInput.checked;
+  const digits = digitsInput.checked;
+  const specialChars = specialCharsInput.checked;
+  const excludeAmbiguous = excludeAmbiguousInput.checked;
+  const config: PresetConfig = {
+    length,
+    lowercase,
+    uppercase,
+    digits,
+    specialChars,
+    excludeAmbiguous,
+  };
+  const alphabetSize = calculateAlphabetSize(config);
+  const entropy = calculateEntropy(config);
+  entropyValue.textContent = entropy.toFixed(2);
+  entropyAlphabet.textContent = String(alphabetSize).padStart(3, "0");
+  if (isValidLength(length)) {
+    entropyLength.textContent = String(length).padStart(3, "0");
+  } else entropyLength.textContent = "000";
+  entropyProgress.value = Math.min(entropy, entropyProgress.max);
+};
+updateEntropyDisplay();
 const applyConfig = (config: PresetConfig): void => {
   lengthInput.valueAsNumber = config.length;
   lowercaseInput.checked = config.lowercase;
@@ -62,6 +97,7 @@ const applyConfig = (config: PresetConfig): void => {
   digitsInput.checked = config.digits;
   specialCharsInput.checked = config.specialChars;
   excludeAmbiguousInput.checked = config.excludeAmbiguous;
+  updateEntropyDisplay();
   lengthInput.dispatchEvent(new Event("input", { bubbles: true }));
 };
 const deactivatePresets = (): void => {
@@ -116,11 +152,13 @@ form.addEventListener("rotarychange", (event) => {
   const result = target.dataset.rotary;
   if (result !== "length") return;
   syncActivePreset();
+  updateEntropyDisplay()
 });
 form.addEventListener("input", (event) => {
   if (event.isTrusted === false) return;
   if (event.target === numbersOfPasswords) return;
   syncActivePreset();
+  updateEntropyDisplay()
 });
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
