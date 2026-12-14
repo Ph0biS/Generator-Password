@@ -26,4 +26,8 @@
   --layout-max-width: 1120px;
   --layout-gap: 16px;
   --panel-padding: 20px;
+  --background-grid:
+  linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+  linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+--background-grid-size: 24px 24px;
 }

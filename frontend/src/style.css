@@ -78,3 +78,18 @@ body {
     max-height: 90dvh;
   }
 }
+
+.document-popup.technical-background[open] {
+  background-color: var(--color-page);
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 24px 24px;
+  border-color: var(--color-border);
+}
+
+.technical-background .document-popup-header,
+.technical-background .document-popup-footer {
+  background: var(--color-page);
+  border-color: var(--color-border);
+}
