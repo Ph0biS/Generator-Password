@@ -1,0 +1,328 @@
+#passwordInspector[open] {
+  background: var(--color-body);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-shell);
+  box-shadow:
+    var(--shadow-shell),
+    0 25px 60px #0006;
+  font-family: var(--font-ui);
+}
+
+
+#passwordInspector .document-popup-header,
+#passwordInspector .document-popup-footer {
+  background: var(--color-body);
+  color: var(--color-text);
+  border-color: var(--color-border);
+  padding: 18px 24px;
+  gap: 16px;
+}
+
+#passwordInspector .document-popup-footer {
+  align-items: center;
+  justify-content: space-between;
+}
+
+.inspector-heading {
+  display: grid;
+  gap: 5px;
+}
+
+.inspector-marking {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  opacity: 0.7;
+}
+
+#inspector-title {
+  font-size: 22px;
+  font-weight: 800;
+}
+
+
+#passwordInspector .inspector-content {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+  padding: 20px;
+  background: var(--color-recess);
+  box-shadow: var(--shadow-inset);
+  scrollbar-color: var(--color-border) transparent;
+}
+
+
+.inspector-display {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  padding: 18px;
+
+  background: linear-gradient(
+    145deg,
+    var(--theme-display-top, #202a19),
+    var(--color-display)
+  );
+
+  color: var(--color-accent);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-panel);
+
+  box-shadow:
+    inset 0 4px 12px #0007,
+    0 1px 0 #ffffff20;
+}
+
+.inspector-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  opacity: 0.75;
+}
+
+#inspector-password {
+  font-family: var(--font-mono);
+  font-size: clamp(16px, 3vw, 22px);
+  font-weight: 700;
+  text-align: center;
+  overflow-wrap: anywhere;
+  padding: 10px 0;
+}
+
+.inspector-value {
+  font-family: var(--font-mono);
+  font-size: clamp(24px, 4vw, 36px);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+
+.inspector-strength-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+#inspector-strength {
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+.inspector-strength-track {
+  height: 16px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--color-segment);
+  box-shadow: var(--shadow-inset);
+}
+
+#inspector-strength-bar {
+  position: relative;
+  height: 100%;
+  width: 0;
+  border-radius: 3px;
+  background: var(--color-accent);
+  transition:
+    width 300ms ease,
+    background-color 300ms ease;
+}
+
+
+#inspector-strength-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0,
+    transparent 12px,
+    var(--color-display) 12px,
+    var(--color-display) 15px
+  );
+}
+
+.inspector-scale {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  opacity: 0.65;
+}
+
+
+.inspector-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+#passwordInspector #inspector-crack-time {
+  color: var(--color-accent);
+}
+
+.inspector-note {
+  font-size: 11px;
+  line-height: 1.6;
+  opacity: 0.75;
+}
+
+
+.inspector-panel {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  background: var(--color-body);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-shell);
+}
+
+.inspector-panel-title {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+#inspector-character-types {
+  display: grid;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+#inspector-character-types li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  padding: 12px;
+  background: var(--color-display);
+  color: var(--color-accent);
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-key);
+  font-size: 13px;
+}
+
+
+#passwordInspector .inspector-key {
+  padding: 10px 22px;
+
+  background: linear-gradient(
+    180deg,
+    var(--theme-key-top, var(--color-key)),
+    var(--theme-key-bottom, var(--color-recess))
+  );
+
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-key);
+  box-shadow: var(--shadow-key);
+
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+
+  transition:
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast),
+    background var(--transition-fast);
+}
+
+#passwordInspector .inspector-key:hover {
+  background: var(--color-key);
+}
+
+#passwordInspector .inspector-key:active {
+  transform: translateY(3px);
+  box-shadow: var(--shadow-inset);
+}
+
+#passwordInspector .inspector-key:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 3px;
+}
+
+#passwordInspector .inspector-close-key {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  font-size: 24px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+
+@media (max-width: 640px) {
+  #passwordInspector .inspector-content {
+    padding: 12px;
+    gap: 12px;
+  }
+
+  #passwordInspector .document-popup-header,
+  #passwordInspector .document-popup-footer {
+    padding: 14px;
+  }
+
+  .inspector-display {
+    padding: 14px;
+  }
+
+  .inspector-label {
+    font-size: 9px;
+  }
+
+  #inspector-title {
+    font-size: 18px;
+  }
+
+  #passwordInspector .document-popup-footer
+    .inspector-marking {
+    font-size: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #passwordInspector .inspector-key,
+  #inspector-strength-bar {
+    transition: none;
+  }
+}
+
+#passwordInspector .inspector-content {
+  gap: 12px;
+  padding: 16px;
+}
+
+.inspector-display {
+  padding: 14px;
+  gap: 8px;
+}
+
+#inspector-password {
+  padding: 4px 0;
+}
+
+.inspector-value {
+  line-height: 1.2;
+}
+
+.inspector-panel {
+  padding: 12px;
+}
+
+#inspector-character-types li {
+  padding: 8px 12px;
+}
