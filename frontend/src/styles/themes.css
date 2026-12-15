@@ -216,11 +216,3 @@
   background: var(--theme-accent-top);
 }
 
-:root:is([data-theme="graphite"], [data-theme="retro"]) #passwordInspector .document-popup-content :is(.bg-\[\#111827\], .bg-\[\#334155\]) {
-  background: var(--theme-display-row);
-  border-color: var(--theme-display-border);
-}
-
-:root:is([data-theme="graphite"], [data-theme="retro"]) #inspector-crack-time {
-  color: var(--color-accent);
-}
